@@ -22,7 +22,7 @@
 <body>
 <img class="icon" src="icon.png" alt="FlightCoach">
 <h1>FlightCoach für Android</h1>
-<p class="dim">Testversion <span class="ver">0.6 (6)</span> · Stand <span class="date">27.11.2026</span> · <a href="#en">English</a></p>
+<p class="dim">Testversion <span class="ver">0.7 (7)</span> · Stand <span class="date">28.11.2026</span> · <a href="#en">English</a></p>
 
 <p>FlightCoach filmt und bewertet Landungen, Starts und Manöver aus dem Cockpit einer Motormaschine. Auf dem iPhone gibt
 es die App schon; die Android-Fassung entsteht gerade. Ihr Rechenkern ist derselbe wie auf dem iPhone und liefert für
@@ -45,9 +45,21 @@ aus, zeichnet die App weiter (Hinweis in der Statusleiste). Drei Arten loszulege
 <p>„Weitersagen“ auf der Startseite schickt den Link zu dieser Seite. Gesucht sind Aufzeichnungen von möglichst vielen
 verschiedenen Telefonen.</p>
 
-<a class="dl" id="dl" href="flightcoach.apk" download>APK herunterladen · <span class="mb">5,4</span> MB</a>
+<a class="dl" id="dl" href="flightcoach.apk" download>Version <span class="ver">0.7 (7)</span> herunterladen · <span class="mb">5,5</span> MB</a>
 <p class="dim" id="count" style="text-align:center;margin:0;display:none"></p>
 <p class="dim" style="text-align:center;margin-top:0">Android 10 oder neuer · Gyroskop und GPS nötig, Barometer empfohlen</p>
+
+<div class="note" id="neu"><strong>Neu in Version 0.7</strong>
+<ul style="margin:.4em 0 0;padding-left:1.2em">
+  <li>Simulator und Vorführung: echtes Luftbild am Boden statt Gitterlinien (die flackerten), auch auf der kleinen Karte.</li>
+  <li>Wiedergabe: „Kennzahlen“ verkleinert das Bild, statt es zu überdecken — Zurück und alle Knöpfe bleiben frei.</li>
+  <li>Kurven zu den Kennzahlen: Höhe mit Gleitpfad, Ablage von der Mittellinie und Fahrt, mit Strich an der aktuellen
+    Stelle; abschaltbar, auch auf der Seite eines Manövers.</li>
+  <li>Alle Seiten folgen der Lage des Telefons und der Einstellung „Automatisch drehen“ — quer und hochkant.</li>
+  <li>Startseite: Menü bei Flug und Sim zweizeilig, bei Auto einzeilig.</li>
+  <li>Sensorprobe mit Zurück-Knopf.</li>
+  <li>Vorgabe-Flugzeug: Cessna 172 mit Kennzeichen D-EEEE.</li>
+</ul></div>
 
 <figure><img class="shot" src="2-hud-endanflug.jpg" alt="HUD im Endanflug"><figcaption>Im Endanflug: Fahrtband mit
 Vapp, Höhe über Grund, Variometer, Bahnvektor; unten die Manöverleiste, das laufende Manöver gelb.</figcaption></figure>
@@ -114,13 +126,13 @@ Rohwerte der Sensoren.</p>
 den Sensoren des Telefons und können falsch sein. Bediene die App nicht im Flug.</div>
 
 <h2>Daten</h2>
-<p>Die App braucht kein Konto. Ins Netz geht sie für Kartenkacheln (OpenStreetMap; der Kartenserver sieht deine
-IP-Adresse und den Ausschnitt), für das METAR des nächsten Platzes (aviationweather.gov, mit einem Umkreis um deinen
+<p>Die App braucht kein Konto. Ins Netz geht sie für Kartenkacheln (OpenStreetMap, im Simulator Luftbilder von Esri; der
+Kartenserver sieht deine IP-Adresse und den Ausschnitt), für das METAR des nächsten Platzes (aviationweather.gov, mit einem Umkreis um deinen
 Standort) und in der Testphase beim Start einmal zu skyvane.app: eine zufällige Kennung dieser Installation und die
 Fassung, zum Zählen der Testnutzung, und die Frage nach einer neuen Testversion. Das Zählen lässt sich in den
 Einstellungen abschalten. Video, Messwerte und Flüge bleiben auf dem Telefon, bis du selbst etwas teilst. Was du per Mail schickst, dient nur dazu, die App zu verbessern. Verantwortlich: FlightCoach (Privatperson,
 Deutschland), info@skyvane.app.</p>
-<p class="dim" style="font-size:.85rem">Prüfsumme (SHA-256) der APK:<br><code><span class="sha">07767e2fb0f3a8436887ac533bb578327861916c7f720ac67cefcbc503751258</span></code></p>
+<p class="dim" style="font-size:.85rem">Prüfsumme (SHA-256) der APK:<br><code><span class="sha">a4953f0e09ab7eb0f5d3c292f89e4fc01645451a507d775680ca038bf3dc0f9b</span></code></p>
 
 <h2 id="en">English</h2>
 <p>FlightCoach records and scores landings, take-offs and manoeuvres from the cockpit of a light aircraft. The iPhone app
@@ -130,13 +142,17 @@ touch-and-goes, go-arounds, steep turns, slow flight and stalls, and a score for
 The HUD sits on the live camera image and the flight is filmed; every flight is kept in the archive with its track
 on a map. Modes: <em>Flug</em> (aircraft), <em>Auto</em> (test drive with invented altitude) and <em>Sim</em> (fly the
 simulator by tilting the phone, or let the autopilot fly circuits). <em>Vorführung</em> plays a demo flight.</p>
+<p><strong>New in 0.7:</strong> aerial imagery on the ground in simulator and demo; in replay the key figures shrink the
+picture instead of covering the buttons; charts for the key figures (height with glide path, centreline, speed);
+every screen follows the phone's orientation; two-row start menu in flight/sim mode; back button in the sensor probe;
+default aircraft Cessna 172 D-EEEE.</p>
 <p><a href="flightcoach.apk" download><strong>Download the APK</strong></a> (Android 10+). Open the file, allow installing
 from your browser, and if Play Protect warns, choose <em>More details → Install anyway</em>. Allow precise location.</p>
 <p>Mount the phone landscape with the rear camera facing forward, tap <strong>Flug starten</strong>, hold still and
 tap <strong>Eichen</strong> (calibrate mount), fly or drive with the screen on, then <strong>Ende</strong> and share the
 GPX from the summary. Please email the file with your phone model and any problems to
 <a href="mailto:info@skyvane.app?subject=FlightCoach%20Android%20Test">info@skyvane.app</a>. The app is German-only for now.
-Not a flight instrument. No account. The app loads map tiles (OpenStreetMap) and the nearest METAR, and during the test
+Not a flight instrument. No account. The app loads map tiles (OpenStreetMap, aerial imagery from Esri in the simulator) and the nearest METAR, and during the test
 phase reports a random install ID and its version to skyvane.app once per start (can be switched off in Settings).
 Video, data and flights stay on the phone.</p>
 
