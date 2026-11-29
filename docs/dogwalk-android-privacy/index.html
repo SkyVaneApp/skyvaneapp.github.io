@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DogWalk für Android — Datenschutzerklärung</title>
+<style>
+  :root { --bg:#fff; --fg:#14231f; --dim:#5a6a66; --line:#e1e8e6; --panel:#f3f7f6; --link:#2b8a3e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1510; --fg:#e3f0e6; --dim:#8aa092; --line:#1c2a22; --panel:#111f17; --link:#5fd17a; } }
+  body { font: 16px/1.6 -apple-system, system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; background: var(--bg); color: var(--fg); }
+  a { color: var(--link); } h1 { font-size: 2rem; margin: 0 0 .2em; } h2 { font-size: 1.15rem; margin: 2em 0 .6em; }
+  .lede { font-size: 1.15rem; color: var(--dim); } .meta { color: var(--dim); font-size: .9rem; }
+  .shots { display: grid; gap: 14px; grid-template-columns: 1fr 1fr 1fr; margin: 1.6em 0; }
+  img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; } th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; } th { background: var(--panel); }
+</style>
+</head>
+<body>
+<p><a href="https://skyvane.app/dogwalk-android-app/">← DogWalk für Android</a></p>
+<h1>Datenschutzerklärung — DogWalk für Android</h1>
+<p class="meta">Stand: 29. November 2026 · Version 0.1</p>
+<p>DogWalk plant Rundwege zum Gassigehen und zeichnet sie auf Wunsch auf. Es gibt kein Konto, keine Anmeldung,
+keine Werbung und keine Analyse.</p>
+<h2>Was auf deinem Telefon bleibt</h2>
+<p>Deine Gänge — Strecke, schöne Orte, Pausen, Bewertung, Name — und eigene Orte wie „Zuhause“ liegen nur im
+Speicher der App auf deinem Telefon. Die Heatmap wird auf dem Telefon aus deinen Gängen berechnet. Es gibt keine
+Sicherung in einer Cloud dieses Projekts. Löschst du die App, sind die Daten weg.</p>
+<h2>Standort</h2>
+<p>Die App nutzt deinen Standort, um Rundwege ab dort zu planen, und während eines Gangs, um Strecke, Tempo und die
+schönen Orte aufzuzeichnen, die du merkst — auch bei gesperrtem Telefon, zwischen „Loslaufen“ und „Ende“; dann
+steht eine Mitteilung in der Statusleiste. Nach dem Planen achtet die App, solange sie offen ist, bis zu 30 Minuten
+darauf, ob du ohne „Loslaufen“ schon auf der Runde gehst, und startet den Gang dann selbst (abwählbar mit
+„Nicht starten“). Ein vergessener Gang endet nach 30 Minuten ohne Bewegung von selbst. Die Ortung kommt vom
+GPS des Telefons; Google-Standortdienste nutzt die App nicht.</p>
+<h2>Welche Dienste dein Telefon fragt</h2>
+<p>Diese Anfragen gehen direkt von deinem Telefon an den Anbieter, ohne Konto, aber mit deiner IP-Adresse.</p>
+<table>
+<tr><th>Dienst</th><th>Wozu</th><th>Was er erfährt</th></tr>
+<tr><td>OpenStreetMap (Kartenserver der OpenStreetMap Foundation)</td><td>Kartenbild</td><td>Die Kartenausschnitte, die du ansiehst</td></tr>
+<tr><td>OpenFreeMap</td><td>Kartenkacheln für Grünflächen, Wegenetz, Unterstände, Parkplätze, Mülleimer — die Wege rechnet die App daraus auf dem Telefon</td><td>Die Kacheln der Gegend (je rund 2,4 km)</td></tr>
+<tr><td>Bright Sky (Daten des Deutschen Wetterdienstes)</td><td>Regenradar und Vorhersage</td><td>Die Gegend der Runde, auf rund 1 km gerundet</td></tr>
+<tr><td>Geocoder des Telefons (bei den meisten Geräten Google)</td><td>Ortssuche und Namen eigener Orte</td><td>Eingegebene Suchbegriffe bzw. der Ort, dessen Adresse gesucht wird</td></tr>
+<tr><td>skyvane.app (dieses Projekt, Cloudflare)</td><td>In der Testphase: Starts zählen und nach einer neuen Testversion fragen</td><td>Eine zufällige Kennung dieser Installation und die Fassung der App — kein Ort, keine Gänge. Abschaltbar unter Einstellungen → „Testnutzung zählen“</td></tr>
+</table>
+<h2>Weitere Rechte</h2>
+<p>Mitteilungen: für den laufenden Gang in der Statusleiste und den Gassi-Wecker, auf dem Telefon geplant.
+Vibration: für das Brummen vor Abzweigungen. Feedback per Mail und das Teilen eines Gangs als Bild schickst du selbst ab;
+technische Angaben (Version, Gerät, Android-Fassung, Zahl der Gänge — nie Orte) hängt die Mail nur auf Wunsch an.</p>
+<h2>Verantwortlich und Kontakt</h2>
+<p>DogWalk (Privatperson, Deutschland) · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+<p class="meta">© AK</p>
+<h2 lang="en">Summary in English</h2>
+<p lang="en">No account, no ads, no analytics. Walks and places stay on your phone. Your phone asks OpenStreetMap for the map image, OpenFreeMap for map tiles of the area, Bright Sky (German Weather Service data) with the area rounded to about 1 km, and the phone's geocoder (usually Google) for search. During the test phase the app sends a random install ID and its version to skyvane.app once per start (can be switched off). Contact: info@skyvane.app</p>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+</body>
+</html>
