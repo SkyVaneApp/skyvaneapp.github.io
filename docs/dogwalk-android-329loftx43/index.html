@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DogWalk für Android — Testversion</title>
+<style>
+  :root { --ink:#13203a; --dim:#5d6678; --bg:#f6f4ef; --line:#dcd8cf; --accent:#2e7d32; --card:#fffdf8; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8e6e1; --dim:#9aa3b2; --bg:#0d1220; --line:#252c3c; --accent:#7bcf7f; --card:#141a2a; } }
+  body { font: 16px/1.6 -apple-system, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: var(--ink); background: var(--bg); }
+  h1 { font-size: 1.7rem; margin: .2em 0; } h2 { font-size: 1.15rem; margin-top: 1.8em; }
+  a { color: var(--accent); } .dim { color: var(--dim); } img.icon { width: 96px; border-radius: 22px; }
+  img.shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: .5em 0; }
+  .dl { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+        font-size: 1.1rem; padding: 14px 18px; border-radius: 14px; margin: 1.2em 0 .4em; }
+  figure { margin: 1em 0; } figcaption { color: var(--dim); font-size: .9rem; margin-top: .3em; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair img.shot { margin: 0; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  ol li, ul li { margin: .3em 0; } code { font-size: .85em; word-break: break-all; }
+</style>
+</head>
+<body>
+<img class="icon" src="icon.png" alt="DogWalk">
+<h1>DogWalk für Android</h1>
+<p class="dim">Testversion <span class="ver">0.1 (1)</span> · Stand <span class="date">29.11.2026</span> · <a href="#en">English</a></p>
+
+<p>DogWalk plant Gassi-Runden im Grünen: Länge oder Zeit wählen, wie viel Grün und welche Wege, und die App schlägt
+echte Rundwege ab deinem Standort vor — nie hin und zurück auf demselben Weg, gern um den See herum, abends auf
+beleuchteten Wegen. Auf dem iPhone gibt es die App schon als DogWalkPlanner; die Android-Fassung entsteht gerade.
+Ihr Planer ist derselbe wie auf dem iPhone und liefert für dieselbe Karte dieselben Runden.</p>
+<p>Unterwegs zeigt die Karte die Runde, den gegangenen Weg und was noch bleibt, kündigt Abbiegungen per Vibration an
+und plant nach, wenn du abweichst. Danach speicherst du den Gang mit Bewertung; der Verlauf zeigt alle Gänge und die
+Heatmap deiner Lieblingswege.</p>
+<p>„Weitersagen“ in der App schickt den Link zu dieser Seite. Gesucht sind Rückmeldungen von möglichst vielen
+verschiedenen Telefonen und Gegenden.</p>
+
+<a class="dl" id="dl" href="dogwalk.apk" download>Version <span class="ver">0.1 (1)</span> herunterladen · <span class="mb">3,1</span> MB</a>
+<p class="dim" id="count" style="text-align:center;margin:0;display:none"></p>
+<p class="dim" style="text-align:center;margin-top:0">Android 10 oder neuer · GPS nötig</p>
+
+<div class="note" id="neu"><strong>Neu in Version 0.1</strong>
+<ul style="margin:.4em 0 0;padding-left:1.2em">
+  <li>Erste Testversion mit demselben Planer wie auf dem iPhone: Rundwege nach Länge oder Zeit, Grün und Wegen,
+    um den See herum, abends auf beleuchteten Wegen; Wegpunkte verschieben, „Andere“.</li>
+  <li>Unterwegs: Runde, gegangener Weg, km-Marken, Abbiegungen mit Vibration, Nachplanen, „Punkt“, Rückweg beim
+    freien Gang, Regenradar; läuft bei gesperrtem Telefon weiter (Mitteilung mit ❤️ und Pause).</li>
+  <li>Nach dem Gang bewerten, benennen, als Bild teilen; Verlauf mit Heatmap und km pro Woche; Gassi-Wecker,
+    Testspaziergang.</li>
+</ul></div>
+
+<div class="pair">
+<figure><img class="shot" src="1-planen.jpg" alt="Planen"><figcaption>Planen: Vorschläge auf der Karte, Länge, Grün,
+Wege; Parkplätze, Haltestellen, Mülleimer und schöne Orte.</figcaption></figure>
+<figure><img class="shot" src="2-unterwegs.jpg" alt="Unterwegs"><figcaption>Unterwegs: Runde mit km-Marken,
+Gegangenes orange, nächste Abbiegung grün.</figcaption></figure>
+</div>
+<div class="pair">
+<figure><img class="shot" src="3-nach-dem-gang.jpg" alt="Nach dem Gang"><figcaption>Nach dem Gang: Zahlen, Karte,
+Bewertung.</figcaption></figure>
+<figure><img class="shot" src="4-verlauf.jpg" alt="Verlauf"><figcaption>Verlauf: Heatmap deiner Wege, km pro Woche.
+</figcaption></figure>
+</div>
+<figure><img class="shot" src="5-einstellungen.jpg" alt="Einstellungen" style="max-width:50%"><figcaption>Einstellungen.</figcaption></figure>
+
+<h2>Installieren</h2>
+<ol>
+  <li>Diese Seite auf dem Android-Telefon öffnen und <strong>herunterladen</strong> tippen.</li>
+  <li>Die heruntergeladene Datei öffnen. Fragt Android nach der Erlaubnis, <em>Apps aus dieser Quelle</em> zu
+    installieren: für den Browser erlauben, zurück, <strong>Installieren</strong>.</li>
+  <li>Warnt Google Play Protect vor einer unbekannten App: <strong>Weitere Details → Trotzdem installieren</strong>.
+    Die App kommt nicht aus dem Play Store, deshalb kennt Google sie nicht.</li>
+  <li>Beim ersten Start den <strong>Standort</strong> erlauben („Genau“, „Bei Nutzung der App“) und die
+    <strong>Mitteilungen</strong> — darüber läuft der Gang bei gesperrtem Telefon weiter und kündigt Abbiegungen an.</li>
+</ol>
+<p>Eine neue Testversion installierst du genauso, über die alte hinweg.</p>
+
+<h2>Benutzen</h2>
+<ol>
+  <li>Länge oder Zeit wählen (Tipp auf die Anzeige wechselt), Grün und Wege einstellen. Den Start setzt du per
+    Kartentipp oder Suche, sonst gilt dein Standort.</li>
+  <li>Mit ‹ › durch die Vorschläge blättern, „Andere“ bringt neue.</li>
+  <li><strong>Loslaufen</strong>. Das Telefon darf in die Tasche.</li>
+  <li>Am Ende <strong>Beenden</strong>, bewerten, speichern. Etwas passt nicht? In den Einstellungen
+    <strong>Feedback senden</strong> oder direkt an
+    <a href="mailto:info@skyvane.app?subject=DogWalk%20Android%20Test">info@skyvane.app</a>.</li>
+</ol>
+<p>Hilfreich in der Mail: Telefonmodell, Gegend, und welche Runde nicht gepasst hat (ein Bildschirmfoto hilft).</p>
+
+<h2>Daten</h2>
+<p>Die App braucht kein Konto. Ins Netz geht sie für Kartenkacheln und Wegenetz (OpenFreeMap, OpenStreetMap), für
+Regen und Wetter (Bright Sky / Deutscher Wetterdienst, mit auf etwa 1 km gerundetem Ort) und in der Testphase beim
+Start einmal zu skyvane.app: eine zufällige Kennung dieser Installation und die Fassung, zum Zählen der Testnutzung,
+und die Frage nach einer neuen Testversion. Das Zählen lässt sich in den Einstellungen abschalten. Gänge und Strecken
+bleiben auf dem Telefon. Verantwortlich: DogWalk (Privatperson, Deutschland), info@skyvane.app.</p>
+<p class="dim" style="font-size:.85rem">Prüfsumme (SHA-256) der APK:<br><code><span class="sha">e4faffa0c55241008135acc68a659ba6b87543d0a09829a47afe07def6737712</span></code></p>
+
+<h2 id="en">English</h2>
+<p>DogWalk plans dog-walking loops through green space: choose a length or time, how green and which kinds of paths,
+and the app suggests real round walks from where you are — never out and back on the same path, around the lake where
+there is one, on lit paths in the evening. The iPhone app exists as DogWalkPlanner; the Android version is in progress
+and shares the same route planner. On the walk the map shows the loop, what you have walked and what is left,
+announces turns by vibration and re-plans when you leave the loop. Afterwards save the walk with a rating; the history
+shows all walks and a heatmap.</p>
+<p><strong>New in 0.1:</strong> first test build — plan, walk, save, history.</p>
+<p><a href="dogwalk.apk" download><strong>Download the APK</strong></a> (Android 10+). Open the file, allow installing
+from your browser, and if Play Protect warns, choose <em>More details → Install anyway</em>. Allow precise location and
+notifications. The app is German-only for now. No account. The app loads map tiles (OpenFreeMap/OpenStreetMap) and
+weather (Bright Sky/DWD) and during the test phase reports a random install ID and its version to skyvane.app once per
+start (can be switched off in Settings). Walks stay on the phone. Feedback:
+<a href="mailto:info@skyvane.app?subject=DogWalk%20Android%20Test">info@skyvane.app</a>.</p>
+
+<p class="dim">© AK</p>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+<script>
+// Downloadzähler (stats.skyvane.app): Klick melden, Stand anzeigen. Ohne den Dienst bleibt alles wie vorher.
+{
+  const S = "https://stats.skyvane.app";
+  document.getElementById("dl").addEventListener("click", () => {
+    try { navigator.sendBeacon(S + "/dl?app=dogwalk-android"); } catch (_) {}
+  });
+  fetch(S + "/count?app=dogwalk-android").then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || typeof j.downloads !== "number") return;
+    const el = document.getElementById("count");
+    el.textContent = j.downloads.toLocaleString("de-DE") + (j.downloads === 1 ? " Download" : " Downloads");
+    el.style.display = "block";
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
