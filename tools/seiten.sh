@@ -7,7 +7,8 @@ src="${1:?Pfad zum App-Repo}/appstore/pages"
 [[ -d $src ]] || { echo "kein $src" >&2; exit 1; }
 for d in "$src"/*(/); do
   name=${d:t}
-  rsync -a --delete "$d"/ "$root/docs/$name"/
+  # APK und version.json legt ./dev apk der Android-Apps direkt in docs/ — beim Abgleich nicht löschen.
+  rsync -a --delete --exclude "*.apk" --exclude version.json "$d"/ "$root/docs/$name"/
   python3 -I "$root/tools/umschreiben.py" "$root/docs/$name"
   echo "→ https://skyvane.app/$name/"
 done
