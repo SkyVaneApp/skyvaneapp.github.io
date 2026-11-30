@@ -1,7 +1,11 @@
-# Zähler für die Testseiten (Cloudflare Worker + D1)
+# Zähler und Cockpit aller Apps (Cloudflare Worker + D1)
 
-Zählt Downloads der Test-APK und App-Starts (zufällige Kennung je Installation). Auswertung als Graph auf einer
-verborgenen Seite. Gespeichert: Zeit, Art, App, Kennung, Fassung — keine IP, kein Standort, keine Flugdaten.
+Zählt Downloads der Android-Test-APKs und App-Starts (iOS und Android, zufällige Kennung je Installation, Kanal
+App Store/TestFlight). Auf einer verborgenen Seite das Cockpit aller Apps mit App-Store-/TestFlight-Daten, die
+`SkyVaneApp/cockpit` (`tools/collect.py`) in die Tabellen `meta` und `asc_daily` schreibt. Gespeichert: Zeit, Art,
+App, Kennung, Fassung, Kanal — keine IP, kein Standort, keine Inhalte.
+
+Hochladen: `PUT …/workers/scripts/skyvane-stats` mit Metadaten `keep_bindings: ["secret_text"]` (behält `STATS_KEY`).
 
 ## Stand
 
@@ -21,6 +25,6 @@ Code ändern und neu hochladen geht nur mit einem neuen API-Token (Workers Scrip
 Danach:
 - Testseite zeigt „… Downloads“ unter dem Knopf, jeder Klick zählt.
 - Die App (ab 0.6) meldet jeden Start an `https://stats.skyvane.app/ping` (abschaltbar in den Einstellungen).
-- Auswertung: `https://stats.skyvane.app/s/<STATS_KEY>` (nur mit dem Schlüssel; `?app=…` für andere Apps).
+- Cockpit: `https://stats.skyvane.app/s/<STATS_KEY>` (alle Apps), `?app=<slug>` Einzelheiten. Link im privaten Repo `SkyVaneApp/cockpit`.
 
 Prüfen: `curl -s https://stats.skyvane.app/count` → `{"downloads":…}`.
