@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GlibberJagd für Android — Testversion</title>
+<style>
+  :root { --ink:#13203a; --dim:#5d6678; --bg:#f6f4ef; --line:#dcd8cf; --accent:#2f8a4a; --card:#fffdf8; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8e6e1; --dim:#9aa3b2; --bg:#0d1220; --line:#252c3c; --accent:#8fe685; --card:#141a2a; } }
+  body { font: 16px/1.6 -apple-system, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: var(--ink); background: var(--bg); }
+  h1 { font-size: 1.7rem; margin: .2em 0; } h2 { font-size: 1.15rem; margin-top: 1.8em; }
+  a { color: var(--accent); } .dim { color: var(--dim); } img.icon { width: 96px; border-radius: 22px; }
+  img.shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: .5em 0; }
+  .dl { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+        font-size: 1.1rem; padding: 14px 18px; border-radius: 14px; margin: 1.2em 0 .4em; }
+  @media (prefers-color-scheme: dark) { .dl { color: #0d1220; } }
+  figure { margin: 1em 0; } figcaption { color: var(--dim); font-size: .9rem; margin-top: .3em; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pair img.shot { margin: 0; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; } th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  ol li, ul li { margin: .3em 0; } code { font-size: .85em; word-break: break-all; }
+</style>
+</head>
+<body>
+<img class="icon" src="icon.png" alt="GlibberJagd">
+<h1>GlibberJagd für Android</h1>
+<p class="dim">Testversion <span class="ver">0.1.0 (1)</span> · Stand <span class="date">14.12.2026</span> · <a href="#en">English</a></p>
+
+<p>GlibberJagd bringt kleine Glibber-Aliens ins eigene Zimmer: Sie sitzen auf dem Boden, kriechen an der Wand, hocken
+auf dem Tisch oder schweben in der Luft. Antippen markiert eins, hingehen fängt es — wer mit der Hand zugreift, bekommt
+die vollen Punkte. Dazwischen hängen Rechenaufgaben und Rätsel an der Wand, Flieger ziehen unter der Decke durch.
+Nach jedem Spiel kommt eine Pause, die sich mit Kniebeugen und Hampelmännern vor der Kamera abkürzen lässt.</p>
+<p>Auf dem iPhone gibt es GlibberJagd schon im App Store; die Android-Fassung entsteht gerade und hat dieselben Regeln,
+Punkte, Stufen und Aliens. Gesucht sind Rückmeldungen von möglichst vielen verschiedenen Telefonen.</p>
+
+<a class="dl" id="dl" href="glibberjagd-0.1.0-1.apk" download>Version <span class="ver">0.1.0 (1)</span> herunterladen · <span class="mb">72,3</span> MB</a>
+<p class="dim" id="count" style="text-align:center;margin:0;display:none"></p>
+<p class="dim" style="text-align:center;margin-top:0">Android 10 oder neuer · Kamera · für den echten Raum „Google Play-Dienste für AR“</p>
+
+<div class="note" id="neu"><strong>Neu in Version 0.1.0</strong>
+<ul style="margin:.4em 0 0;padding-left:1.2em">
+  <li>Erste Testversion mit demselben Spiel wie auf dem iPhone: zehn Aliens, Fangen mit der Hand, Rechenpause,
+    Quiz, Flieger, Stufen, Kronen, Pausen mit Übungen vor der Kamera, Zusammen spielen, Alien-Labor, Verlauf.</li>
+</ul></div>
+
+<div class="pair">
+<figure><img class="shot" src="1-jagd.jpg" alt="Jagd"><figcaption>Jagd: Alien antippen, hingehen, zugreifen.</figcaption></figure>
+<figure><img class="shot" src="2-hand.jpg" alt="Mit der Hand"><figcaption>Mit der Hand fangen: das Netz folgt der Hand.</figcaption></figure>
+</div>
+<div class="pair">
+<figure><img class="shot" src="3-rechnen.jpg" alt="Rechenpause"><figcaption>Rechenpause: Tafel antippen, die Uhr steht.</figcaption></figure>
+<figure><img class="shot" src="4-start.jpg" alt="Start"><figcaption>Start: dein Monster, Stufe, Punkte.</figcaption></figure>
+</div>
+<div class="pair">
+<figure><img class="shot" src="5-labor.jpg" alt="Labor"><figcaption>Labor: eigene Aliens bauen.</figcaption></figure>
+<figure><img class="shot" src="6-uebungen.jpg" alt="Übungen"><figcaption>Pause: Übungen vor der Kamera.</figcaption></figure>
+</div>
+
+<h2>Installieren</h2>
+<ol>
+  <li>Diese Seite auf dem Android-Telefon öffnen und <strong>herunterladen</strong> tippen.</li>
+  <li>Die heruntergeladene Datei öffnen. Fragt Android nach der Erlaubnis, <em>Apps aus dieser Quelle</em> zu
+    installieren: für den Browser erlauben, zurück, <strong>Installieren</strong>.</li>
+  <li>Warnt Google Play Protect vor einer unbekannten App: <strong>Weitere Details → Trotzdem installieren</strong>.
+    Die App kommt nicht aus dem Play Store, deshalb kennt Google sie nicht.</li>
+  <li>Beim ersten Spiel die <strong>Kamera</strong> erlauben. Fehlen die „Google Play-Dienste für AR“, bietet die App
+    sie an; ohne spielt sie in einem Beispielraum.</li>
+</ol>
+<p>Eine neue Testversion installierst du genauso, über die alte hinweg.</p>
+
+<h2>Benutzen</h2>
+<ol>
+  <li><strong>Jagd starten</strong> und das Telefon langsam über Boden und Möbel schwenken, bis die ersten Aliens auftauchen.</li>
+  <li>Ein Alien antippen, hingehen und mit der Hand zugreifen.</li>
+  <li>Etwas passt nicht? In den Einstellungen <strong>Feedback senden</strong> oder direkt an
+    <a href="mailto:info@skyvane.app?subject=GlibberJagd%20Android%20Test">info@skyvane.app</a>.</li>
+</ol>
+<p>Hilfreich in der Mail: Telefonmodell und was nicht geklappt hat (ein Bildschirmfoto hilft).</p>
+
+<h2>Daten</h2>
+<p>Die App braucht kein Konto und zeigt keine Werbung. Kamerabilder werden nur auf dem Telefon ausgewertet (Raum,
+Hand, Straße, Übungen) und nie gespeichert oder gesendet. Ins Netz geht die App in der Testphase nur beim Start einmal zu
+skyvane.app: eine zufällige Kennung dieser Installation und die Fassung, zum Zählen der Testnutzung, und die Frage nach
+einer neuen Testversion. Das Zählen lässt sich in den Einstellungen abschalten. Verantwortlich: GlibberJagd
+(Privatperson, Deutschland), info@skyvane.app. Einzelheiten: <a href="https://skyvane.app/glibberjagd-android-privacy/">Datenschutzerklärung</a> ·
+<a href="https://skyvane.app/glibberjagd-android-app/">Hilfe</a>.</p>
+<p class="dim" style="font-size:.85rem">Prüfsumme (SHA-256) der APK:<br><code><span class="sha">e7077dea8c8b382d8011a25e466d104507bd9a24ebbc4ec3b82369848c33fc63</span></code></p>
+
+<h2 id="en">English</h2>
+<p>GlibberJagd puts little slimy aliens into your own room — on the floor, the walls, the table or floating in the air.
+Tap one to mark it, walk up and grab it with your hand for full points. Maths puzzles and riddles appear on the walls,
+flyers cross below the ceiling, and after each game a break can be shortened with squats and jumping jacks in front of
+the camera. The iPhone version is on the App Store; this Android test build has the same rules, scores and aliens.</p>
+<p><a href="glibberjagd-0.1.0-1.apk" download><strong>Download the APK</strong></a> (Android 10+). Open the file, allow installing
+from your browser, and if Play Protect warns, choose <em>More details → Install anyway</em>. Allow the camera; for your
+real room the app needs “Google Play Services for AR”, otherwise it plays in a sample room. German only for now.
+Camera images are processed on the phone only, never stored or sent. During the test phase the app reports a random
+install ID and its version to skyvane.app once per start (can be switched off in Settings). Feedback:
+<a href="mailto:info@skyvane.app?subject=GlibberJagd%20Android%20Test">info@skyvane.app</a>.</p>
+
+<p class="dim">© AK</p>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+<script>
+// Downloadzähler (stats.skyvane.app): Klick melden, Stand anzeigen. Ohne den Dienst bleibt alles wie vorher.
+{
+  const S = "https://stats.skyvane.app";
+  document.getElementById("dl").addEventListener("click", () => {
+    try { navigator.sendBeacon(S + "/dl?app=glibberjagd-android"); } catch (_) {}
+  });
+  fetch(S + "/count?app=glibberjagd-android").then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || typeof j.downloads !== "number") return;
+    const el = document.getElementById("count");
+    el.textContent = j.downloads.toLocaleString("de-DE") + (j.downloads === 1 ? " Download" : " Downloads");
+    el.style.display = "block";
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

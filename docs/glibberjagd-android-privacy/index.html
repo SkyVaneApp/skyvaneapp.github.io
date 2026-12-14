@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlibberJagd für Android — Datenschutzerklärung</title>
+<style>
+  :root { --ink:#13203a; --dim:#5d6678; --bg:#f6f4ef; --line:#dcd8cf; --accent:#2f8a4a; --card:#fffdf8; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8e6e1; --dim:#9aa3b2; --bg:#0d1220; --line:#252c3c; --accent:#8fe685; --card:#141a2a; } }
+  body { font: 16px/1.6 -apple-system, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: var(--ink); background: var(--bg); }
+  h1 { font-size: 1.7rem; margin: .2em 0; } h2 { font-size: 1.15rem; margin-top: 1.8em; }
+  a { color: var(--accent); } .dim { color: var(--dim); } img.icon { width: 96px; border-radius: 22px; }
+  img.shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: .5em 0; }
+  .dl { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+        font-size: 1.1rem; padding: 14px 18px; border-radius: 14px; margin: 1.2em 0 .4em; }
+  @media (prefers-color-scheme: dark) { .dl { color: #0d1220; } }
+  figure { margin: 1em 0; } figcaption { color: var(--dim); font-size: .9rem; margin-top: .3em; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pair img.shot { margin: 0; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; } th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  ol li, ul li { margin: .3em 0; } code { font-size: .85em; word-break: break-all; }
+</style>
+</head>
+<body>
+<p><a href="https://skyvane.app/glibberjagd-android-app/">← GlibberJagd für Android</a></p>
+<h1>Datenschutzerklärung — GlibberJagd für Android</h1>
+<p class="dim">Stand: Version 0.1, Dezember 2026 · <a href="#en">English below</a></p>
+<p>Verantwortlich: GlibberJagd (Privatperson, Deutschland), <a href="mailto:info@skyvane.app">info@skyvane.app</a>.</p>
+<p>GlibberJagd erhebt keine personenbezogenen Daten: kein Konto, keine Anmeldung, keine Werbung, keine In-App-Käufe.
+Außer der abschaltbaren anonymen Nutzungsstatistik und der Frage nach einer neuen Testversion (unten) verlässt nichts das Telefon.</p>
+
+<h2>Was auf dem Telefon bleibt</h2>
+<table>
+<tr><th>Daten</th><th>Wozu</th><th>Wo</th></tr>
+<tr><td>Kamerabild</td><td>Den Raum erkennen (Boden, Tische, Wände) mit ARCore, die Aliens darin zeigen, deine Hand erkennen
+(MediaPipe) und Straßen erkennen (ML Kit), damit dort nie Aliens landen — alles auf dem Telefon</td><td>Nur im Arbeitsspeicher, während du spielst — nie gespeichert, nie von der App gesendet</td></tr>
+<tr><td>Bild der Frontkamera</td><td>In der Pause die Übungen zählen (Kniebeugen, Hampelmänner, Burpees) — ML-Kit-Körperhaltung auf dem Telefon</td><td>Nur im Arbeitsspeicher, während der Übungen — nie gespeichert, nie gesendet</td></tr>
+<tr><td>Vornamen, Klasse und Lieblingsmonster der Spieler</td><td>Anzeigen und ansagen, wer dran ist; eigener Punktestand je Kind</td><td>Auf dem Telefon (App-Einstellungen), gelöscht mit der App</td></tr>
+<tr><td>Verlauf, Punkte, Stufe, Pausen, im Labor gebaute Aliens, Einstellungen</td><td>Anzeige in der App</td><td>Auf dem Telefon</td></tr>
+</table>
+<p>Die Sprachansagen erzeugt die Sprachausgabe des Telefons.</p>
+
+<h2>Google Play-Dienste für AR</h2>
+<p>Für den echten Raum nutzt die App ARCore, das als „Google Play-Dienste für AR“ von Google auf dem Telefon installiert
+wird. ARCore wertet das Kamerabild auf dem Telefon aus. Google kann dabei nach eigenen Bedingungen technische Angaben
+erheben: <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>,
+<a href="https://developers.google.com/ar/data-privacy">ARCore und Datenschutz</a>.</p>
+
+<h2>Anonyme Nutzungsstatistik und Updates</h2>
+<p>Beim Start meldet die App einmal eine zufällige Kennung dieser Installation und die App-Version an stats.skyvane.app
+(Cloudflare) und fragt dort nach einer neuen Testversion. Es werden keine IP-Adressen, Standorte oder Inhalte
+gespeichert. Das Melden ist in den Einstellungen abschaltbar.</p>
+
+<h2>Kinder</h2>
+<p>Die App ist für Kinder gedacht und sammelt deshalb bewusst nichts außer dem anonymen Startzähler: keine Namen
+außerhalb des Telefons, keine Fotos, keine Ortsdaten, keine Werbedienste.</p>
+
+<h2>Feedback</h2>
+<p>„Feedback senden“ öffnet eine Mail an die oben genannte Adresse. Technische Angaben (Version, Gerät, Android, letzter
+Absturz) hängt die App nur an, wenn du es willst — nie Kamerabilder und nie Namen.</p>
+
+<h2 id="en">English</h2>
+<p>GlibberJagd collects no personal data: no account, no ads, no in-app purchases. Camera images (room via ARCore, hand via
+MediaPipe, roads via ML Kit) and the front camera during breaks (counting exercises via ML Kit) are processed on the
+phone only while in use and never stored or sent by the app. ARCore is provided by Google (“Google Play Services for AR”)
+under Google's privacy policy. Names, grades and favourite monsters of the players, history, scores and lab aliens stay on
+the phone. On launch the app reports a random install ID and its version to stats.skyvane.app (Cloudflare) and checks for a
+new test build; no IP addresses, locations or content are stored; this can be turned off in Settings. Contact:
+<a href="mailto:info@skyvane.app">info@skyvane.app</a>.</p>
+<p class="dim">© AK</p>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+</body>
+</html>
