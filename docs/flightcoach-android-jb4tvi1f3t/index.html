@@ -22,7 +22,7 @@
 <body>
 <img class="icon" src="icon.png" alt="FlightCoach">
 <h1>FlightCoach für Android</h1>
-<p class="dim">Testversion <span class="ver">0.10 (10)</span> · Stand <span class="date">21.12.2026</span> · <a href="#en">English</a></p>
+<p class="dim">Testversion <span class="ver">0.12 (12)</span> · Stand <span class="date">22.12.2026</span> · <a href="#en">English</a></p>
 
 <p>FlightCoach filmt und bewertet Landungen, Starts und Manöver aus dem Cockpit einer Motormaschine. Auf dem iPhone gibt
 es die App schon; die Android-Fassung entsteht gerade. Ihr Rechenkern ist derselbe wie auf dem iPhone und liefert für
@@ -45,24 +45,19 @@ aus, zeichnet die App weiter (Hinweis in der Statusleiste). Drei Arten loszulege
 <p>„Weitersagen“ auf der Startseite schickt den Link zu dieser Seite. Gesucht sind Aufzeichnungen von möglichst vielen
 verschiedenen Telefonen.</p>
 
-<a class="dl" id="dl" href="flightcoach.apk" download>Version <span class="ver">0.10 (10)</span> herunterladen · <span class="mb">5,5</span> MB</a>
+<a class="dl" id="dl" href="flightcoach.apk" download>Version <span class="ver">0.12 (12)</span> herunterladen · <span class="mb">5,6</span> MB</a>
 <p class="dim" id="count" style="text-align:center;margin:0;display:none"></p>
 <p class="dim" style="text-align:center;margin-top:0">Android 10 oder neuer · Gyroskop und GPS nötig, Barometer empfohlen</p>
 
-<div class="note" id="neu"><strong>Neu in Version 0.10</strong> (mit allem aus 0.8 und 0.9)
+<div class="note" id="neu"><strong>Neu in Version 0.12</strong> (mit allem aus 0.11)
 <ul style="margin:.4em 0 0;padding-left:1.2em">
-  <li>Archiv, Auswertung, Manöver und Wiedergabe mit zwei Fingern vergrößern (bis 4×) und verschieben.</li>
-  <li>Am Boden: brauner Rahmen ums Bild und „AM BODEN“ unten im HUD der Wiedergabe.</li>
-  <li>Einfach / Experte: Doppeltippen aufs HUD oder auf die Kennzahlen zeigt nur das Wichtigste oder alles.</li>
-  <li>Neue Startseite mit vier Pillen: Simulator, Fliegen, Archiv, Einstellungen; im Sim-Modus folgt das Bild der Handylage.</li>
-  <li>Englisch vollständig (Einstellungen → Sprache).</li>
-  <li>Kennzahlen zeigen den Richtwert in Ziffern neben dem Ist-Wert; „Stabil bei 500 ft: nein“ sagt, was fehlte.</li>
-  <li>Landescore: Gleitwinkel mit 1° Toleranz, Teilnote Fahrt aus der Fahrt beim Aufsetzen gegen die Landegeschwindigkeit der Platzrunde (C172: 60 kt).</li>
-  <li>Neu: Höhe und Fahrt über der Schwelle, Höhe beim Eindrehen in den Endanflug gegen die Soll-Höhe über NN.</li>
-  <li>Touch-and-go mit eigenem Block Start (Rollstrecke, Abheben, Linie, Steigen).</li>
-  <li>Kurven: braunes Band „Boden“, Raute „Eindrehen“, kleine Karte der Platzrunde mit der aktuellen Stelle;
-    im HUD der Wiedergabe sichtbar, wann das Flugzeug rollt.</li>
-  <li>3D-Ansicht mit zwei Fingern verschieben. Ältere Flüge werden beim Öffnen neu ausgewertet.</li>
+  <li>Wind im QNH-Kasten: der METAR-Wind des nächsten Platzes („250°/10G18 kt“) im Flug, in der Wiedergabe und auf der Startseite.</li>
+  <li>Wind ohne METAR: ist keins da oder älter als 1 h, schätzt die App den Wind aus den Kurven und dem Vorhaltewinkel (mit „≈“); die Fahrtschätzung rechnet damit.</li>
+  <li>Gelände unter dem Flugweg als braune Fläche in den Höhenkurven der Wiedergabe.</li>
+  <li>Startseite und Simulator am nächsten Flugplatz (bis 150 km) mit Luftbild, ohne Standort weiter EDAZ.</li>
+  <li>Import aus ForeFlight: Track Logs als KML und CSV, auch im ZIP.</li>
+  <li>Tablet: Wiedergabe mit Video, allen Kennzahlen und Kurven zugleich, ohne Blättern.</li>
+  <li>Startseite steht in jeder Lage waagerecht; im HUD der Wiedergabe berücksichtigen Horizont und Flugzeugsymbol den Kameraversatz.</li>
 </ul></div>
 
 <figure><img class="shot" src="2-hud-endanflug.jpg" alt="HUD im Endanflug"><figcaption>Im Endanflug: Fahrtband mit
@@ -136,7 +131,7 @@ Standort) und in der Testphase beim Start einmal zu skyvane.app: eine zufällige
 Fassung, zum Zählen der Testnutzung, und die Frage nach einer neuen Testversion. Das Zählen lässt sich in den
 Einstellungen abschalten. Video, Messwerte und Flüge bleiben auf dem Telefon, bis du selbst etwas teilst. Was du per Mail schickst, dient nur dazu, die App zu verbessern. Verantwortlich: FlightCoach (Privatperson,
 Deutschland), info@skyvane.app.</p>
-<p class="dim" style="font-size:.85rem">Prüfsumme (SHA-256) der APK:<br><code><span class="sha">8dc8f70dfefb5b3bf78f5b1a3c16fcd9a0e1ed0512d044abe0e7fcc651e9e5b3</span></code></p>
+<p class="dim" style="font-size:.85rem">Prüfsumme (SHA-256) der APK:<br><code><span class="sha">efce8023180219c3eabc57210f50e025408de0057f3191e34f8501b68a22420b</span></code></p>
 
 <h2 id="en">English</h2>
 <p>FlightCoach records and scores landings, take-offs and manoeuvres from the cockpit of a light aircraft. The iPhone app
@@ -146,12 +141,11 @@ touch-and-goes, go-arounds, steep turns, slow flight and stalls, and a score for
 The HUD sits on the live camera image and the flight is filmed; every flight is kept in the archive with its track
 on a map. Modes: <em>Flug</em> (aircraft), <em>Auto</em> (test drive with invented altitude) and <em>Sim</em> (fly the
 simulator by tilting the phone, or let the autopilot fly circuits). <em>Vorführung</em> plays a demo flight.</p>
-<p><strong>New in 0.10</strong> (including 0.8 and 0.9): pinch to zoom the log, analysis and replay; brown frame and “ON GROUND” while rolling; simple / expert
-mode by double-tapping the HUD or the metrics; new home screen; complete English translation; key figures show their target value in digits next to the measured value, and
-“stable at 500 ft: no” says what was missing; landing score with 1° glide-path tolerance and the speed part taken from
-touchdown speed vs. the circuit landing speed (C172: 60 kt); height and speed over the threshold and height at the turn onto final vs. the target altitude
-(MSL); touch-and-go gets its own take-off block; charts mark time on the ground, the turn onto final and show a small
-circuit map; pan the 3D view with two fingers. Older flights are re-analysed on opening.</p>
+<p><strong>New in 0.12</strong> (including 0.11): METAR wind of the nearest airfield under the QNH (“250°/10G18 kt”) in flight, replay and on the
+home screen; without a fresh METAR the app estimates the wind from turns and crab angle (shown with “≈”) and uses it for the airspeed estimate;
+terrain below the flight path as a brown area in the replay’s altitude charts; home screen and simulator start at the nearest airfield
+(within 150 km) with aerial imagery; ForeFlight import (KML and CSV track logs, also zipped); tablet replay shows video, all metrics and charts at once;
+the home screen stays level in every orientation and the replay HUD accounts for the camera offset.</p>
 <p><a href="flightcoach.apk" download><strong>Download the APK</strong></a> (Android 10+). Open the file, allow installing
 from your browser, and if Play Protect warns, choose <em>More details → Install anyway</em>. Allow precise location.</p>
 <p>Mount the phone landscape with the rear camera facing forward, tap <strong>Start flight</strong>, hold still and
