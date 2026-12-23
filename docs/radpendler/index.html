@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadPendler — bike, train or car to work, side by side</title>
+<meta name="description" content="RadPendler works out the same commute four ways and puts them side by side: bike, bike + train, car, bus and train. With the traffic lights on the route, rain point by point and a countdown to leaving.">
+<meta property="og:title" content="RadPendler — bike, train or car to work?">
+<meta property="og:description" content="Four ways to work side by side, with traffic lights, rain along the route and a countdown to leaving. For iPhone, iPad and Apple Watch.">
+<meta property="og:image" content="https://skyvane.app/radpendler/1-hauptseite.jpg">
+<meta property="og:url" content="https://skyvane.app/radpendler/">
+<meta name="apple-itunes-app" content="app-id=6813997635">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#fff; --fg:#14231f; --dim:#5a6a66; --line:#e1e8e6; --panel:#f3f7f6; --accent:#1f6fbf; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1118; --fg:#e3ecf3; --dim:#8a9aa8; --line:#1c2530; --panel:#111a24; --accent:#6aaef5; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.6 -apple-system, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--fg); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+  a { color: var(--accent); }
+  .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .hero img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0; }
+  .lede { font-size: 1.25rem; color: var(--dim); margin: .3em 0 0; }
+  .cta { display: inline-block; margin-top: 1.4em; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .cta { color: #0b1118; } }
+  .shots { display: flex; gap: 14px; overflow-x: auto; margin: 2.4em 0 1em; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots img { width: 220px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 22px; scroll-snap-align: start; }
+  h2 { font-size: 1.4rem; margin: 2.2em 0 .7em; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 .3em; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--dim); font-size: .97rem; }
+  .watch { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .watch img { width: 180px; border-radius: 40px; }
+  .watch div { flex: 1 1 320px; }
+  .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <img src="icon.png" alt="RadPendler">
+  <div>
+    <h1>RadPendler</h1>
+    <p class="lede">Bike, train or car to work? Four ways, one page.</p>
+  </div>
+</div>
+<p>RadPendler works out the same journey four ways and puts them side by side: by bike, by bike and train, by car,
+and by bus and train. Four boxes, four journey times, a star on the one that wins today. The app ships with no
+addresses, counts the traffic lights on your route and says what it does not know instead of guessing.</p>
+<a class="cta" href="https://apps.apple.com/app/id6813997635">Download on the App Store</a>
+
+<div class="shots">
+  <img src="1-hauptseite.jpg" alt="Four ways, one page: the star sits on the one that wins today">
+  <img src="2-rad.jpg" alt="The bike route with its traffic lights, counted, not guessed">
+  <img src="3-fahrt.jpg" alt="Every trip on a timeline: lights, crossings, main roads, rain">
+  <img src="4-radbahn.jpg" alt="Bike + train: ride there, take the train, ride on">
+  <img src="8-fahrtmodus.jpg" alt="On the way: speed now, average against plan, time left, traffic lights">
+</div>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><h3>🚲 Bike in four lines</h3><p>Fastest, shortest, quiet along cycle streets, and balanced — scored on traffic lights and main roads, never over cobblestones.</p></div>
+  <div class="card"><h3>🚆 Bike + train</h3><p>The app finds the stations itself: ride there, take the train, ride on. Bikes on trains decided by you, line by line.</p></div>
+  <div class="card"><h3>🚗 Car and 🚌 transit</h3><p>Every line Apple Maps offers for the car; timetable connections with changes, platforms and real time, the walk to the stop along real paths.</p></div>
+  <div class="card"><h3>🚦 Traffic lights that count</h3><p>Signals and main roads along the route from OpenStreetMap. Journey time is distance ÷ your speed plus the wait per light.</p></div>
+  <div class="card"><h3>🌧️ Rain where you ride</h3><p>Rain at the points of your route at the minutes you are there, with the radar running two hours ahead over the map.</p></div>
+  <div class="card"><h3>⏱️ Countdown to leaving</h3><p>The clock runs down to leaving — departure minus your getting-ready time — and warns you even when the app is closed.</p></div>
+  <div class="card"><h3>📈 Learns from your rides</h3><p>Record a ride and your measured average replaces the estimate; every junction you really waited at costs what it cost you.</p></div>
+  <div class="card"><h3>🔒 Your addresses stay yours</h3><p>No account, no sign-in, no advertising. Addresses and rides stay on your devices and in your own iCloud. Open source (MIT).</p></div>
+</div>
+
+<h2>On iPad and Apple Watch</h2>
+<div class="watch">
+  <img src="watch.jpg" alt="RadPendler countdown on Apple Watch">
+  <div><p>On the iPad everything stands side by side: the plan on the left, the map full height on the right. On the
+  watch: the countdown, the journey with all its legs, and the four categories to switch between — what you pick
+  there, the phone takes over.</p></div>
+</div>
+
+<p>Timetables in Berlin and Brandenburg come from the VBB, everywhere else in Germany from Transitous. The app speaks
+German and English; the rain radar covers Germany. All times without guarantee.</p>
+
+<a class="cta" href="https://apps.apple.com/app/id6813997635">Download on the App Store</a>
+
+<h2 lang="de">Auf Deutsch</h2>
+<p lang="de">RadPendler rechnet dieselbe Strecke auf vier Arten und stellt sie nebeneinander: Rad, Rad und Bahn, Auto,
+Bus &amp; Bahn — mit den Ampeln auf der Strecke, Regen an jedem Streckenpunkt und einem Countdown bis zum Losgehen.
+Fahrten aufzeichnen, und die App lernt aus deinem Tempo. Für iPhone, iPad und Apple Watch. Kein Konto, keine Werbung;
+deine Adressen bleiben auf deinen Geräten und in deiner iCloud.</p>
+
+<p class="meta"><a href="https://skyvane.app/radpendler-app/">Help &amp; contact</a> ·
+<a href="https://skyvane.app/radpendler-privacy/">Privacy</a> ·
+<a href="mailto:info@skyvane.app?subject=RadPendler">info@skyvane.app</a><br>
+RadPendler (private individual, Germany) · © AK · Timetables: VBB-API of Verkehrsverbund Berlin-Brandenburg,
+Transitous/MOTIS on the DELFI dataset · Bike routes: BRouter · Map data: © OpenStreetMap contributors (ODbL), Apple Maps ·
+Weather: Deutscher Wetterdienst, Open-Meteo · Apple Watch and App Store are trademarks of Apple Inc.</p>
+</main>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+</body>
+</html>
