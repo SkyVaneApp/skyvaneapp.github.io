@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CityPanorama — know the skyline you are looking at, for iPhone and iPad</title>
+<meta name="description" content="CityPanorama draws the city as you see it from where you stand: a line drawing of the skyline with a name and a distance on every landmark. Like a peak finder, but for the city.">
+<meta property="og:title" content="CityPanorama — know the skyline you are looking at">
+<meta property="og:description" content="A peak finder for the city: the skyline in your direction of view, every landmark named. For iPhone and iPad.">
+<meta property="og:image" content="https://skyvane.app/citypanorama/1-skyline.jpg">
+<meta property="og:url" content="https://skyvane.app/citypanorama/">
+<meta name="apple-itunes-app" content="app-id=6822455225">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#fff; --fg:#141b2a; --dim:#5a6476; --line:#e1e5ec; --panel:#f3f5f9; --accent:#1f5fae; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0f18; --fg:#e4e9f2; --dim:#8c97aa; --line:#1c2333; --panel:#111827; --accent:#6aa8ff; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.6 -apple-system, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--fg); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+  a { color: var(--accent); }
+  .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .hero img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0; }
+  .lede { font-size: 1.25rem; color: var(--dim); margin: .3em 0 0; }
+  .cta { display: inline-block; margin-top: 1.4em; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .cta { color: #0b0f18; } }
+  .shots { display: flex; gap: 14px; overflow-x: auto; margin: 2.4em 0 1em; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots img { width: 220px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 22px; scroll-snap-align: start; }
+  h2 { font-size: 1.4rem; margin: 2.2em 0 .7em; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 .3em; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--dim); font-size: .97rem; }
+  .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <img src="icon.png" alt="CityPanorama">
+  <div>
+    <h1>CityPanorama</h1>
+    <p class="lede">What is that tower over there? — for iPhone and iPad.</p>
+  </div>
+</div>
+<p>CityPanorama draws the city as you see it from where you stand — a line drawing of the skyline, with a name and a
+distance on every landmark. Like a peak finder, but for the city. Hold your iPhone up and the drawing follows the
+back camera; lay it flat and its top edge sets the direction.</p>
+<a class="cta" href="https://apps.apple.com/app/id6822455225">Download on the App Store</a>
+
+<div class="shots">
+  <img src="1-skyline.jpg" alt="The skyline in the direction of view, every landmark named with its distance">
+  <img src="2-fernsehturm.jpg" alt="The TV tower among the buildings around it">
+  <img src="3-teufelsberg.jpg" alt="The view from Teufelsberg">
+  <img src="4-karte.jpg" alt="Map to pick the place you look from">
+  <img src="5-nacht.jpg" alt="Dark mode with terrain, water, parks, roads and railways">
+</div>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><h3>🧭 Where you look</h3><p>The drawing follows the camera or the top edge of the phone. Where steel and concrete throw the compass off, a swipe in “Kalibrieren” corrects it — and the correction is kept.</p></div>
+  <div class="card"><h3>📷 Over the camera picture</h3><p>If you like, the lines lie over the camera picture, coloured by distance: near orange, middle yellow, far light blue.</p></div>
+  <div class="card"><h3>🗼 Landmarks, even when hidden</h3><p>TV tower, radio tower, the big masts and the best-known places are always named. Where something stands in front, a dashed pointer shows where they are.</p></div>
+  <div class="card"><h3>🌳 More than buildings</h3><p>Water in blue, parks and woods in green, main roads in yellow, railways in red, the terrain in brown — hidden parts left out.</p></div>
+  <div class="card"><h3>🎚️ Set what you want to see</h3><p>From “only what stands out” to every building with a known height. Stretch the silhouette up to 25 times, scales and compass rose on the edge.</p></div>
+  <div class="card"><h3>📍 Any viewpoint</h3><p>By GPS from where you are, or from any point you tap on the map — Viktoriapark, Teufelsberg, the TV tower’s viewing platform. Set your eye height too.</p></div>
+  <div class="card"><h3>🔒 Private</h3><p>No account, no ads. Your exact location and the camera picture stay on your device.</p></div>
+</div>
+
+<p>Berlin comes with full detail built in. Elsewhere the app loads the map around you from OpenStreetMap. The app is in German.</p>
+
+<a class="cta" href="https://apps.apple.com/app/id6822455225">Download on the App Store</a>
+
+<h2 lang="de">Auf Deutsch</h2>
+<p lang="de">Was ist das für ein Turm dort hinten? CityPanorama zeichnet die Stadt so, wie du sie von deinem Standort aus
+siehst — als Linienbild der Skyline, mit Namen und Entfernung an jedem Wahrzeichen. Wie ein Gipfelfinder, nur für die
+Stadt: in Blickrichtung oder über dem Kamerabild, Wahrzeichen auch dann, wenn etwas davor steht. Kein Konto, keine
+Werbung. Für iPhone und iPad.</p>
+
+<p class="meta"><a href="https://skyvane.app/citypanorama-app/">Help &amp; contact</a> ·
+<a href="https://skyvane.app/citypanorama-privacy/">Privacy</a> ·
+<a href="mailto:info@skyvane.app?subject=CityPanorama">info@skyvane.app</a><br>
+CityPanorama (private individual, Germany) · © AK · Map data: © OpenStreetMap contributors (ODbL) ·
+Terrain: Mapzen Terrain Tiles · iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</main>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+</body>
+</html>
