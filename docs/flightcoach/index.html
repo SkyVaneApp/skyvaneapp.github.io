@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlightCoach — film and score your landings, from the cockpit</title>
+<meta name="description" content="FlightCoach turns your iPhone into a training recorder for light aircraft: a glass-cockpit style HUD, automatic detection of take-offs, landings and manoeuvres, short videos and a score for every landing.">
+<meta property="og:title" content="FlightCoach — film and score your landings">
+<meta property="og:description" content="A training recorder for light aircraft on iPhone and iPad: HUD, automatic manoeuvre detection, landing score.">
+<meta property="og:image" content="https://skyvane.app/flightcoach/1-kamera-hud-anflug.jpg">
+<meta property="og:url" content="https://skyvane.app/flightcoach/">
+<meta name="apple-itunes-app" content="app-id=6829454417">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#fff; --fg:#13203a; --dim:#5d6678; --line:#dfe3ea; --panel:#f3f5f9; --accent:#1f5fae; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1220; --fg:#e8e6e1; --dim:#9aa3b2; --line:#252c3c; --panel:#141b2d; --accent:#6aa8ff; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.6 -apple-system, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--fg); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+  a { color: var(--accent); }
+  .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .hero img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0; }
+  .lede { font-size: 1.25rem; color: var(--dim); margin: .3em 0 0; }
+  .cta { display: inline-block; margin-top: 1.4em; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .cta { color: #0d1220; } }
+  .wide { width: 100%; border: 1px solid var(--line); border-radius: 18px; margin: 2.4em 0 0; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; margin: 1.4em 0 1em; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots img { width: 220px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 22px; scroll-snap-align: start; }
+  h2 { font-size: 1.4rem; margin: 2.2em 0 .7em; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 .3em; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--dim); font-size: .97rem; }
+  .note { background: var(--panel); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; }
+  .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <img src="icon.png" alt="FlightCoach">
+  <div>
+    <h1>FlightCoach</h1>
+    <p class="lede">How good was that landing, really? — for iPhone and iPad.</p>
+  </div>
+</div>
+<p>FlightCoach turns your iPhone into a training recorder for light aircraft. Mounted landscape with the camera facing
+forward, it shows a glass-cockpit style HUD and detects take-offs, landings and manoeuvres by itself — then films them
+and tells you how well you held the glide path and centreline.</p>
+<a class="cta" href="https://apps.apple.com/app/id6829454417">Download on the App Store</a>
+
+<img class="wide" src="1-kamera-hud-anflug.jpg" alt="Camera view with HUD on approach: speed, altitude, glide path and centreline deviation">
+<div class="shots">
+  <img src="2-landung.jpg" alt="Landing debrief with score and key figures">
+  <img src="3-manoever.jpg" alt="Detected manoeuvres of a flight">
+  <img src="4-karte.jpg" alt="The whole flight on the map, coloured by altitude">
+  <img src="5-3d.jpg" alt="The flight in 3D over the terrain">
+</div>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><h3>🛩️ The HUD</h3><p>Ground speed and METAR-wind estimated airspeed, baro altitude with QNH, height above ground, VSI, attitude with flight path marker, heading, load factor, engine RPM from sound.</p></div>
+  <div class="card"><h3>🎯 On approach</h3><p>Deviation from the 3° glide path and from the runway centreline, plus the METAR of the nearest airport.</p></div>
+  <div class="card"><h3>🎬 Detected automatically</h3><p>Take-off, landing, touch-and-go, go-around, steep turns, turnarounds and airwork. Video is kept only around them — about 25 MB per landing instead of an hour of film.</p></div>
+  <div class="card"><h3>📊 The debrief</h3><p>A score for every landing from glide angle, centreline, speed and touchdown impulse. Height over the threshold, touchdown point, sink rate, crab angle, stable at 500 ft. For take-offs: ground roll, liftoff speed, climb rate.</p></div>
+  <div class="card"><h3>🗺️ Replay</h3><p>Video with HUD and the centreline drawn in, or charts. The whole flight on a map with airports, airspaces and reporting points (not for navigation), and in 3D over terrain.</p></div>
+  <div class="card"><h3>📤 Share</h3><p>Garmin G1000 log for FlySto, GPX for CloudAhoy and cloudlog.aero. Videos with the HUD burned in. Import tracks from ForeFlight (KML, CSV), Garmin (FIT) and GPX.</p></div>
+  <div class="card"><h3>🕹️ Practise without an aircraft</h3><p>A built-in simulator with autopilot flies traffic patterns over satellite imagery, steered by tilting the phone — same detection and scoring as a real flight.</p></div>
+  <div class="card"><h3>🔒 Private</h3><p>No account, no ads, no third-party analytics. Your flights stay on your devices and in your private iCloud, on iPhone and iPad alike.</p></div>
+</div>
+
+<p class="note">FlightCoach is a debriefing tool, not a flight instrument. All values come from the phone's sensors and can be wrong. Fly by your instruments.</p>
+
+<a class="cta" href="https://apps.apple.com/app/id6829454417">Download on the App Store</a>
+
+<h2 lang="de">Auf Deutsch</h2>
+<p lang="de">FlightCoach macht dein iPhone zum Trainingsrekorder im Cockpit einer Motormaschine: HUD im Stil moderner
+Glascockpits, automatische Erkennung von Starts, Landungen und Manövern, kurze Videos und ein Score für jede Landung aus
+Gleitwinkel, Mittellinie, Fahrt und Aufsetzimpuls. Dazu Karte und 3D-Ansicht, Export für FlySto und CloudAhoy und ein
+eingebauter Simulator zum Üben. Kein Konto, keine Werbung, keine Analyse durch Dritte. Ein Werkzeug zur Nachbesprechung,
+kein Fluginstrument.</p>
+
+<p class="meta"><a href="https://skyvane.app/flightcoach-app/">Help &amp; contact</a> ·
+<a href="https://skyvane.app/flightcoach-privacy/">Privacy</a> ·
+<a href="mailto:info@skyvane.app?subject=FlightCoach">info@skyvane.app</a><br>
+FlightCoach (private individual, Germany) · © AK · Airports: OurAirports (public domain) · Weather: aviationweather.gov ·
+Terrain: Open-Meteo / Copernicus · Airspaces and reporting points: open flightmaps · Maps: Apple Maps ·
+iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</main>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+</body>
+</html>
