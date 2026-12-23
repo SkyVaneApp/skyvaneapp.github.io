@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOR Sim — VOR and NDB radio navigation trainer for iPhone and iPad</title>
+<meta name="description" content="VOR Sim is a radio-navigation procedure trainer for iPhone and iPad: VOR, HSI, twin-needle ADF and RMI, a GNS 430-style GPS, a glass PFD with ILS, and a new generated SID and approach with every reset, over real navaids.">
+<meta property="og:title" content="VOR Sim — radio navigation trainer">
+<meta property="og:description" content="Fly the needles, not a menu. VOR, NDB, ADF, RMI and IFR procedures for iPhone and iPad.">
+<meta property="og:image" content="https://skyvane.app/vorsim/1-glass.jpg">
+<meta property="og:url" content="https://skyvane.app/vorsim/">
+<meta name="apple-itunes-app" content="app-id=6795129488">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#fff; --fg:#13203a; --dim:#5d6678; --line:#dfe3ea; --panel:#f3f5f9; --accent:#1f5fae; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1020; --fg:#e6e9f0; --dim:#9aa3b2; --line:#1f2738; --panel:#121a2c; --accent:#6aa8ff; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.6 -apple-system, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--fg); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+  a { color: var(--accent); }
+  .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .hero img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0; }
+  .lede { font-size: 1.25rem; color: var(--dim); margin: .3em 0 0; }
+  .cta { display: inline-block; margin-top: 1.4em; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .cta { color: #0b1020; } }
+  .shots { display: flex; gap: 14px; overflow-x: auto; margin: 2.4em 0 1em; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots img { width: 440px; max-width: 86vw; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 16px; scroll-snap-align: start; }
+  h2 { font-size: 1.4rem; margin: 2.2em 0 .7em; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 .3em; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--dim); font-size: .97rem; }
+  .note { background: var(--panel); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-top: 2em; }
+  .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <img src="icon.png" alt="VOR Sim">
+  <div>
+    <h1>VOR Sim</h1>
+    <p class="lede">VOR and NDB radio navigation trainer — for iPhone and iPad.</p>
+  </div>
+</div>
+<p>Radio navigation clicks when you fly it, not when you read about it. VOR Sim puts a light flight model behind a full
+six-pack, a moving map, an outside view, a glass PFD and a GNS 430-style GPS, so the needles stay the thing you have to
+concentrate on. Nothing to configure, no aircraft to buy, no scenery to download: press START and intercept something.</p>
+<a class="cta" href="https://apps.apple.com/app/id6795129488">Download on the App Store</a>
+
+<div class="shots">
+  <img src="1-glass.jpg" alt="Glass PFD with ILS, speed and altitude tapes over the outside view">
+  <img src="2-approach.jpg" alt="Six-pack, moving map and the generated approach plate with an ATC clearance">
+  <img src="3-map-gns.jpg" alt="Moving map with VOR radials and the GNS 430-style GPS">
+  <img src="4-cockpit.jpg" alt="Six-pack with VOR, HSI and ADF beside the outside view">
+  <img src="5-night.jpg" alt="Night approach with runway lights and PAPI">
+</div>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><h3>🧭 The panel</h3><p>VOR head with OBS and TO/FROM flag, HSI with heading bug and glide path, twin-needle ADF with fixed card or RMI, a gyro that precesses. Spread two fingers and the nav heads fill the screen.</p></div>
+  <div class="card"><h3>🖥️ Glass cockpit</h3><p>Speed tape with C172 arcs and V-speeds, altitude, VS and heading tapes, flight path marker. ILS, RNAV and VNAV diamonds, each switched on its own.</p></div>
+  <div class="card"><h3>📡 Real navaids</h3><p>About 17 000 airports and 10 000 VOR and NDB stations from OurAirports, bundled and offline. Long press a station to tune it, an airport to fly direct.</p></div>
+  <div class="card"><h3>🗺️ Moving map</h3><p>Drag the aircraft, track and every station to build an intercept in seconds. OBS courses with TO/FROM arrows and radial numbers — or read the radials on black.</p></div>
+  <div class="card"><h3>📟 GNS 430</h3><p>Direct-To, flight plan with automatic sequencing, OBS suspend, GPS/VLOC switching, COM and NAV tuning. Any bundled ident can be typed in.</p></div>
+  <div class="card"><h3>🛬 IFR training</h3><p>A new generated SID and approach with every reset, plates that change over by themselves, spoken ATC clearances and tolerance warnings down to the minima.</p></div>
+  <div class="card"><h3>🌙 Runways, terrain, night</h3><p>Real runways to land, taxi and take off, a graded touchdown, a circuit trainer, a world terrain grid, and at night edge lights, approach lights and a working PAPI.</p></div>
+  <div class="card"><h3>✈️ Flying it</h3><p>Tilt the device like a yoke or use the on-screen stick, rudder and throttle. Wind with gusts, 1–4× time compression, a stopwatch for the hold — and a wing that stalls.</p></div>
+</div>
+
+<p>The training area centres on your position, or on EDAZ Schönhagen — or let every reset deal the exercise at a real
+aerodrome somewhere else in the world. Made by a pilot, for pilots and for students working on the instrument rating.
+No account, no ads, no purchases.</p>
+
+<p class="note"><strong>Important:</strong> the airspace, the approach and departure procedures and the exercise stations
+dealt by a reset are invented for training. Nothing in this app may be used for real navigation.</p>
+
+<a class="cta" href="https://apps.apple.com/app/id6795129488">Download on the App Store</a>
+
+<h2 lang="de">Auf Deutsch</h2>
+<p lang="de">VOR Sim ist ein Verfahrenstrainer für Funknavigation auf iPhone und iPad: VOR, HSI, ADF mit zwei Nadeln und
+RMI, ein GPS im Stil des GNS 430, ein Glas-PFD mit ILS und bei jedem Reset neu generierte SID und Anflug, über echten
+Navaids. START drücken und ein Radial anschneiden — kein Konto, keine Werbung, keine Käufe. Die Bedienoberfläche ist
+englisch, wie im Cockpit. Nicht zur echten Navigation.</p>
+
+<p class="meta"><a href="https://skyvane.app/vorsim-app/">Help &amp; contact</a> ·
+<a href="https://skyvane.app/vorsim-privacy/">Privacy</a> ·
+<a href="mailto:info@skyvane.app?subject=VOR%20Sim">info@skyvane.app</a><br>
+VOR Sim · © AK · Airport and navaid data: OurAirports (public domain) · Maps: Apple Maps ·
+iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+</main>
+<p class="skyvane" style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · Apps für Himmel und Unterwegs · <a href="mailto:info@skyvane.app">info@skyvane.app</a></p>
+</body>
+</html>
