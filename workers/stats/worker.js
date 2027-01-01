@@ -1,6 +1,7 @@
 // Zähler und Cockpit aller SkyVane-Apps: Downloads der Android-Test-APKs, App-Starts (iOS und Android) und
 // die Übersicht aller Apps (App Store, TestFlight, Android) auf einer verborgenen Seite.
-// Cloudflare Worker mit D1-Datenbank (Bindung DB) und dem Geheimnis STATS_KEY.
+// Cloudflare Worker mit D1-Datenbank (Bindung DB) und den Geheimnissen STATS_KEY und COCKPIT_AUTH ("benutzer:passwort",
+// Basic Auth vor dem Cockpit; fehlt es, gilt nur der Schlüssel im Pfad).
 //   POST /dl?app=…        Download (die Testseite meldet den Klick per sendBeacon)
 //   GET  /count?app=…     {"downloads": n} — für die Anzeige auf der Testseite
 //   POST /ping            App-Start: {"app":"flightcoach-ios","id":"<zufällige Kennung>","v":"1.5 (34)","ch":"testflight"}
@@ -51,6 +52,8 @@ export default {
 
     const m = url.pathname.match(/^\/s\/([\w-]+)$/);
     if (m && env.STATS_KEY && m[1] === env.STATS_KEY) {
+      if (env.COCKPIT_AUTH && !authorized(req, env.COCKPIT_AUTH))
+        return new Response("Anmeldung nötig", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="SkyVane Cockpit", charset="UTF-8"', "Cache-Control": "no-store" } });
       const apps = await loadApps(env);
       const q = url.searchParams.get("app");
       const html = q ? await detail(env, apps, q, m[1]) : await overview(env, apps, m[1]);
@@ -60,6 +63,17 @@ export default {
     return new Response("SkyVane", { status: 404 });
   },
 };
+
+// Basic Auth: Vergleich in konstanter Zeit über die ganze Zeichenkette.
+function authorized(req, expected) {
+  const h = req.headers.get("Authorization") || "";
+  if (!h.startsWith("Basic ")) return false;
+  let got = "";
+  try { got = new TextDecoder().decode(Uint8Array.from(atob(h.slice(6).trim()), (c) => c.charCodeAt(0))); } catch (_) { return false; }
+  let diff = got.length ^ expected.length;
+  for (let i = 0; i < Math.max(got.length, expected.length); i++) diff |= (got.charCodeAt(i) || 0) ^ (expected.charCodeAt(i) || 0);
+  return diff === 0;
+}
 
 // ---------- Daten ----------
 
@@ -113,7 +127,13 @@ h1{font-size:1.5rem;margin:0 0 2px}h2{font-size:1.1rem;margin:26px 0 8px}.dim{co
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.chip{font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid}
 .rows{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px;align-items:baseline}
 .rows .c{font-weight:600;white-space:nowrap}.rows .v{color:var(--fg);min-width:0;overflow-wrap:anywhere}.rows .v i{font-style:normal;color:var(--dim)}
-.spark{width:100%;height:46px;display:block}
+.spark{width:100%;height:auto;display:block}.spark .t{font-size:9.5px}
+.tg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-right:14px;vertical-align:middle}
+.tg button{background:none;border:0;color:var(--dim);font:inherit;font-size:13px;padding:3px 11px;cursor:pointer}
+.tg button+button{border-left:1px solid var(--line)}
+body:not([data-m]) .tg [data-m=st],body[data-m=st] .tg [data-m=st],body[data-m=dev] .tg [data-m=dev],body[data-m=dl] .tg [data-m=dl]{background:#252c3c;color:var(--fg)}
+body:not([data-m]) .m-dev,body:not([data-m]) .m-dl,body[data-m=st] .m-dev,body[data-m=st] .m-dl,body[data-m=dev] .m-st,body[data-m=dev] .m-dl,body[data-m=dl] .m-st,body[data-m=dl] .m-dev{display:none!important}
+body[data-m=dl] .m-stdev{display:none!important}
 .ft{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
 svg.big{width:100%;height:auto;background:var(--card);border-radius:12px}.t{fill:var(--dim);font-size:11px}.g{stroke:var(--line)}
 @media(max-width:600px){body{margin:16px auto;padding:0 10px}.k b{font-size:1.3rem}td:nth-child(4),th:nth-child(4),td:nth-child(6),th:nth-child(6){display:none}}
@@ -132,22 +152,27 @@ function icon(a) {
   return `<div class="ini" style="background:hsl(${hue} 35% 26%)">${esc((a.name || a.slug).slice(0, 1).toUpperCase())}</div>`;
 }
 
-function spark(series, keys) {
-  const W = 320, H = 46, d = 30;
+// Balken je Tag, gestapelt nach keys; links 0 / Mitte / Höchstwert, unten erster, mittlerer und letzter Tag.
+function spark(series, keys, d30) {
+  const W = 340, H = 86, L = 24, B = 14, T = 6, d = 30;
   const tot = Array.from({ length: d }, (_, i) => keys.reduce((s, k) => s + (series[k]?.[i] ?? 0), 0));
-  const max = Math.max(1, ...tot), bw = W / d;
+  const max = Math.max(1, ...tot), bw = (W - L) / d, ph = H - B - T;
+  const yv = (v) => H - B - (v / max) * ph;
+  const ticks = [...new Set([0, Math.round(max / 2), max])].map((v) =>
+    `<line x1="${L}" x2="${W}" y1="${yv(v).toFixed(1)}" y2="${yv(v).toFixed(1)}" class="g"/><text x="${L - 4}" y="${(yv(v) + 3).toFixed(1)}" class="t" text-anchor="end">${v.toLocaleString("de-DE")}</text>`).join("");
+  const dl = (i, a) => `<text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - 2}" class="t" text-anchor="${a}">${d30[i].slice(8)}.${d30[i].slice(5, 7)}.</text>`;
   let out = "";
   for (let i = 0; i < d; i++) {
-    let y = H;
+    let y = H - B;
     for (const k of keys) {
       const v = series[k]?.[i] ?? 0;
       if (!v) continue;
-      const h = (v / max) * (H - 4);
+      const h = (v / max) * ph;
       y -= h;
-      out += `<rect x="${(i * bw + 0.5).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 1.5).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${COLOR[k]}"/>`;
+      out += `<rect x="${(L + i * bw + 0.5).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 1.5).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${COLOR[k]}"><title>${d30[i]}: ${v}</title></rect>`;
     }
   }
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${H - 0.5}" y2="${H - 0.5}" class="g"/>${out}</svg>`;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}">${ticks}${out}${dl(0, "start")}${dl(14, "middle")}${dl(29, "end")}</svg>`;
 }
 
 // ---------- Cockpit ----------
@@ -156,7 +181,8 @@ async function overview(env, apps, key) {
   const now = Date.now(), d30 = days(30), idx = Object.fromEntries(d30.map((d, i) => [d, i]));
   const ev = (await env.DB.prepare(
     `SELECT app, COALESCE(channel, '') AS ch, strftime('%Y-%m-%d', ts / 1000, 'unixepoch') AS d,
-            SUM(kind = 'start') AS st, SUM(kind = 'download') AS dl
+            SUM(kind = 'start') AS st, SUM(kind = 'download') AS dl,
+            COUNT(DISTINCT CASE WHEN kind = 'start' THEN uid END) AS uq
        FROM events WHERE ts > ? GROUP BY app, ch, d`).bind(now - 30 * DAY).all()).results;
   const agg = (await env.DB.prepare(
     `SELECT app, COALESCE(channel, '') AS ch, SUM(kind = 'download') AS dl, SUM(kind = 'start') AS st,
@@ -169,11 +195,12 @@ async function overview(env, apps, key) {
   } catch (_) { /* noch keine Verkaufsdaten */ }
 
   const per = {}; // ping-app → {series:{ch:[30]}, tot:{ch:{…}}}
-  const slot = (app) => (per[app] ??= { series: {}, tot: {}, asdl: 0 });
+  const slot = (app) => (per[app] ??= { series: {}, dev: {}, tot: {}, asdl: 0 });
   for (const r of ev) {
     const s = slot(r.app), c = chOf(r.app, r.ch), i = idx[r.d];
     if (i == null) continue;
     (s.series[c] ??= Array(30).fill(0))[i] += r.st;
+    if (r.uq) (s.dev[c] ??= Array(30).fill(0))[i] += r.uq;
     (s.series.dl ??= Array(30).fill(0))[i] += r.dl;
   }
   for (const r of agg) {
@@ -186,7 +213,7 @@ async function overview(env, apps, key) {
   }
 
   const K = { st7: 0, uq7: 0, tf: 0, dl: 0, asdl: 0, live: 0 };
-  const empty = { series: {}, tot: {}, asdl: 0 };
+  const empty = { series: {}, dev: {}, tot: {}, asdl: 0 };
   const cards = apps.map((a) => {
     const io = per[a.ios?.ping] || empty, an = per[a.android?.ping] || empty;
     const t = (p, c) => p.tot[c] || {};
@@ -195,6 +222,10 @@ async function overview(env, apps, key) {
     K.asdl += io.asdl; if (a.store) K.live++;
     const series = { appstore: io.series.appstore, testflight: io.series.testflight, android: an.series.android };
     const keys = ["appstore", "testflight", "android"].filter((k) => series[k]);
+    const devs = { appstore: io.dev.appstore, testflight: io.dev.testflight, android: an.dev.android };
+    const dkeys = ["appstore", "testflight", "android"].filter((k) => devs[k]);
+    const dls = { asdl: io.series.asdl, dl: an.series.dl?.some((v) => v) ? an.series.dl : undefined };
+    const lkeys = ["asdl", "dl"].filter((k) => dls[k]);
     const pingLine = (x) => (x.st ? ` · ${n(x.st7)} Starts / ${n(x.uq7)} Geräte <i>(7 T)</i>` : "");
 
     const chips = [], rows = [];
@@ -230,20 +261,36 @@ async function overview(env, apps, key) {
       link(a.android?.repo && `https://github.com/${a.android.repo}`, "Repo Android"),
       link(a.help, "Hilfe"), link(a.privacy, "Datenschutz"),
     ].filter(Boolean).join("");
-    const sp = keys.length ? spark(series, keys) : `<div class="dim" style="font-size:12.5px">Noch keine Startmeldungen${a.ios ? " — kommen mit der nächsten iOS-Fassung" : ""}.</div>`;
+    const none = (t) => `<div class="dim" style="font-size:12.5px">${t}</div>`;
+    const sp = `<div class="m-st">${keys.length ? spark(series, keys, d30) : none(`Noch keine Startmeldungen${a.ios ? " — kommen mit der nächsten iOS-Fassung" : ""}.`)}</div>`
+      + `<div class="m-dev">${dkeys.length ? spark(devs, dkeys, d30) : none("Keine Geräte in den letzten 30 Tagen.")}</div>`
+      + `<div class="m-dl">${lkeys.length ? spark(dls, lkeys, d30) : none("Keine Downloads in den letzten 30 Tagen.")}</div>`;
     return `<div class="card"><div class="hd">${icon(a)}<div><div class="t"><a href="/s/${key}?app=${encodeURIComponent(a.slug)}">${esc(a.name)}</a></div>
 <div class="chips">${chips.join("")}</div></div></div><div class="rows">${rows.join("")}</div>${sp}<div class="ft">${links}</div></div>`;
   }).join("");
 
-  const legend = ["appstore", "testflight", "android"].map((k) => `<span style="color:${COLOR[k]}">■ ${CH[k]}</span>`).join("");
+  const chLegend = ["appstore", "testflight", "android"].map((k) => `<span style="color:${COLOR[k]}">■ ${CH[k]}</span>`).join("");
+  const legend = `<span class="tg"><button data-m="dl">Downloads</button><button data-m="dev">Geräte</button><button data-m="st">Starts</button></span>`
+    + `<span class="m-stdev">${chLegend}</span><span class="m-dl"><span style="color:${COLOR.asdl}">■ App Store</span><span style="color:${COLOR.dl}">■ Android</span></span>`;
   return page("SkyVane Cockpit", `<h1>SkyVane Cockpit</h1>
-<div class="dim">Stand ${when(now)} · App-Store-/TestFlight-Daten ${apps.collectedAt ? when(apps.collectedAt) : "noch nicht gesammelt"} · Balken: Starts je Tag, 30 Tage</div>
+<div class="dim">Stand ${when(now)} · App-Store-/TestFlight-Daten ${apps.collectedAt ? when(apps.collectedAt) : "noch nicht gesammelt"} · Balken je Tag, 30 Tage: <span class="m-st">Starts</span><span class="m-dev">Geräte (verschiedene Kennungen)</span><span class="m-dl">Downloads</span></div>
 <div class="k"><div><b>${n(apps.length)}</b><span>Apps, ${n(K.live)} im Store</span></div><div><b>${n(K.st7)}</b><span>Starts (7 T)</span></div>
 <div><b>${n(K.uq7)}</b><span>Geräte (7 T)</span></div><div><b>${n(K.tf)}</b><span>TestFlight-Sitzungen (30 T)</span></div>
 ${K.asdl ? `<div><b>${n(K.asdl)}</b><span>App-Store-Downloads (30 T)</span></div>` : ""}<div><b>${n(K.dl)}</b><span>Android-Downloads</span></div></div>
 <div class="lg">${legend}</div><div class="grid" style="margin-top:8px">${cards}</div>
 <p class="dim" style="font-size:12.5px;margin-top:22px">Starts und Geräte zählen die Apps selbst (zufällige Kennung je Installation, abschaltbar);
-TestFlight-Sitzungen, Tester, Abstürze und App-Store-Downloads kommen aus App Store Connect, Bewertungen aus dem deutschen Store.</p>`);
+TestFlight-Sitzungen, Tester, Abstürze und App-Store-Downloads kommen aus App Store Connect, Bewertungen aus dem deutschen Store.</p>
+<script>
+// Umschalter Downloads / Geräte / Starts für alle Balken, gemerkt im Browser.
+(function () {
+  var b = document.body, m = "st";
+  try { m = localStorage.getItem("cockpit-m") || "st"; } catch (e) {}
+  b.setAttribute("data-m", m);
+  document.querySelectorAll(".tg button").forEach(function (x) {
+    x.addEventListener("click", function () { b.setAttribute("data-m", x.dataset.m); try { localStorage.setItem("cockpit-m", x.dataset.m); } catch (e) {} });
+  });
+})();
+</script>`);
 }
 
 // ---------- Einzelheiten ----------
