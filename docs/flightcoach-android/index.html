@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlightCoach für Android — Testversion</title>
+<meta name="description" content="FlightCoach für Android: Landungen, Starts und Manöver aus dem Cockpit filmen und auswerten. Testversion zum Herunterladen.">
+<meta property="og:title" content="FlightCoach für Android — Testversion">
+<meta property="og:description" content="FlightCoach für Android: Landungen, Starts und Manöver aus dem Cockpit filmen und auswerten. Testversion zum Herunterladen.">
+<meta property="og:image" content="https://skyvane.app/flightcoach-android/2-hud-endanflug.jpg">
+<meta property="og:url" content="https://skyvane.app/flightcoach-android/">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#fff; --fg:#13203a; --dim:#5d6678; --line:#dfe3ea; --panel:#f3f5f9; --accent:#1f5fae; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1220; --fg:#e8e6e1; --dim:#9aa3b2; --line:#252c3c; --panel:#141b2d; --accent:#6aa8ff; } }
+  html:not([data-l="en"]) [lang="en"], html[data-l="en"] [lang="de"] { display: none !important; }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.6 -apple-system, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--fg); }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 20px 64px; }
+  a { color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .95rem; margin-bottom: 28px; }
+  .plat a, .plat b { padding: 4px 10px; border-radius: 8px; text-decoration: none; }
+  .plat b { background: var(--panel); border: 1px solid var(--line); }
+  .flags button { font-size: 1.5rem; line-height: 1; background: none; border: 2px solid transparent; border-radius: 8px; padding: 2px 4px; cursor: pointer; opacity: .55; }
+  html:not([data-l="en"]) .flags .de, html[data-l="en"] .flags .en { border-color: var(--accent); opacity: 1; }
+  .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .hero img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0; }
+  .lede { font-size: 1.25rem; color: var(--dim); margin: .3em 0 0; }
+  .cta { display: inline-block; margin-top: 1.4em; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .cta { color: #0d1220; } }
+  .sub { color: var(--dim); font-size: .9rem; margin: .5em 0 0; }
+  .new { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin-top: 2em; }
+  .new ul { margin: .4em 0 0; padding-left: 1.2em; } .new li { margin: .35em 0; }
+  .wide { width: 100%; border: 1px solid var(--line); border-radius: 18px; margin: 2.4em 0 0; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; margin: 1.4em 0 1em; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots img { height: 380px; max-width: 86vw; object-fit: cover; width: auto; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 22px; scroll-snap-align: start; }
+  @media (max-width: 600px) { .shots img { height: 300px; } }
+  h2 { font-size: 1.4rem; margin: 2.2em 0 .7em; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 .3em; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--dim); font-size: .97rem; }
+  ol li { margin: .35em 0; }
+  .note { background: var(--panel); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; }
+  .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
+  code { font-size: .85em; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div class="plat"><a href="https://skyvane.app/flightcoach/">iPhone &amp; iPad</a> <b>Android</b></div>
+  <div class="flags"><button class="de" data-l="de" title="Deutsch" aria-label="Deutsch">🇩🇪</button><button class="en" data-l="en" title="English" aria-label="English">🇬🇧</button></div>
+</div>
+<div class="hero">
+  <img src="icon.png" alt="FlightCoach">
+  <div>
+    <h1>FlightCoach</h1>
+    <p class="lede"><span lang="de">Wie gut war die Landung wirklich?</span><span lang="en">How good was that landing, really?</span> — <span lang="de">für Android, als Testversion.</span><span lang="en">for Android, as a test version.</span></p>
+  </div>
+</div>
+<p><span lang="de">FlightCoach macht dein Telefon zum Trainingsrekorder im Cockpit einer Motormaschine. In der Halterung, Kamera nach vorn, zeigt es ein HUD im Stil moderner Glascockpits und erkennt Starts, Landungen und Manöver von selbst — filmt sie und sagt dir danach, wie gut du Gleitpfad und Mittellinie gehalten hast.</span><span lang="en">FlightCoach turns your phone into a training recorder for light aircraft. In a cockpit mount with the camera facing forward, it shows a glass-cockpit style HUD and detects take-offs, landings and manoeuvres by itself — then films them and tells you how well you held the glide path and centreline.</span> <span lang="de">Der Rechenkern ist derselbe wie in der <a href="https://skyvane.app/flightcoach/">iPhone-App</a> und liefert für dieselben Daten dieselben Ergebnisse.</span><span lang="en">The calculation core is the same as in the <a href="https://skyvane.app/flightcoach/">iPhone app</a> and gives the same results for the same data.</span></p>
+<a class="cta dl" id="dl" href="flightcoach.apk" download><span lang="de">Version <span class="ver">0.18 (18)</span> herunterladen</span><span lang="en">Download version <span class="ver">0.18 (18)</span></span> · <span class="mb">5,8</span> MB</a>
+<p class="sub" id="count" style="display:none"></p>
+<p class="sub"><span lang="de">Kostenlos · Android 10 oder neuer · Gyroskop und GPS nötig, Barometer empfohlen · Stand <span class="date">01.01.2027</span></span><span lang="en">Free · Android 10 or later · needs gyroscope and GPS, barometer recommended · 01 Jan 2027</span></p>
+
+<div class="new" id="neu"><strong><span lang="de">Neu in Version 0.18</span><span lang="en">New in 0.18</span></strong>
+<ul>
+  <li><span lang="de"><strong>Einmal neu installieren:</strong> ab 0.18 ist die App mit dem festen Schlüssel von SkyVane signiert. Über 0.17 hinweg lässt sie sich nicht installieren. Flüge vorher im Archiv als <code>.flightcoach</code> exportieren, alte App deinstallieren, neue installieren, Flüge wieder importieren. Künftige Fassungen installieren sich wieder darüber.</span><span lang="en"><strong>Reinstall once:</strong> from 0.18 the app is signed with SkyVane's permanent key, so it can't be installed over 0.17. Export your flights from the log as <code>.flightcoach</code> first, uninstall the old app, install the new one, then import your flights again. Future versions install over it as usual.</span></li>
+  <li><span lang="de">Karten, Simulator und Film zeigen jetzt die OpenStreetMap-Karte statt Luftbildern.</span><span lang="en">Maps, simulator and movie now use the OpenStreetMap map instead of aerial imagery.</span></li>
+  <li><span lang="de">Video nur rund um die Manöver: die Kamera hebt nur die Stücke auf, die ein Manöver berühren — statt eines Videos über den ganzen Flug (rund 4 GB je Stunde).</span><span lang="en">Video only around manoeuvres: the camera keeps just the pieces that touch a manoeuvre instead of one video of the whole flight (about 4 GB per hour).</span></li>
+  <li><span lang="de">Gelandet und eine Stunde still: der Flug endet von selbst und landet im Archiv. Dazu Reiter für die Manöver in der Wiedergabe, Wind-Kachel und GPX je Manöver wie auf dem iPhone.</span><span lang="en">Landed and still for an hour: the flight ends by itself and goes to the log. Plus manoeuvre tabs in the replay, a wind tile and GPX per manoeuvre, as on the iPhone.</span></li>
+  <li><span lang="de">Aus 0.17: Film des Flugs (3D, Manöver mit Video, HUD, Noten und Kurven, Musik, deine Fotos), neues Export-Blatt, Manöver ausblenden mit langem Druck.</span><span lang="en">From 0.17: the flight movie (3D, manoeuvres with video, HUD, grades and charts, music, your photos), a new export sheet, hide manoeuvres with a long press.</span></li>
+</ul></div>
+
+<img class="wide" src="2-hud-endanflug.jpg" alt="HUD im Endanflug">
+<div class="shots">
+  <img src="11-wiedergabe.jpg" alt="Wiedergabe eines Manövers mit HUD">
+  <img src="9-detail.jpg" alt="Ein Manöver im Detail">
+  <img src="6-sim.jpg" alt="Simulator mit Autopilot">
+  <img src="7-karte.jpg" alt="Flugweg auf der Karte">
+  <img src="10-start.jpg" alt="Auswertung eines Starts">
+  <img src="4-auswertung.jpg" alt="Nach dem Flug">
+  <img src="3-hud-kurve.jpg" alt="HUD in der Kurve">
+  <img src="8-archiv.jpg" alt="Archiv">
+  <img src="1-start.jpg" alt="Startseite">
+</div>
+
+<h2><span lang="de">Was die App kann</span><span lang="en">What it does</span></h2>
+<div class="grid">
+  <div class="card"><h3><span lang="de">🛩️ Das HUD</span><span lang="en">🛩️ The HUD</span></h3><p><span lang="de">Fahrt über Grund und mit METAR-Wind geschätzte Fahrt, Höhe mit QNH, Höhe über Grund, Variometer, Lage mit Horizont und Bahnvektor, Kurs, Lastvielfaches, Drehzahl aus dem Motorgeräusch.</span><span lang="en">Ground speed and METAR-wind estimated airspeed, altitude with QNH, height above ground, VSI, attitude with flight path marker, heading, load factor, engine RPM from sound.</span></p></div>
+  <div class="card"><h3><span lang="de">🎯 Im Anflug</span><span lang="en">🎯 On approach</span></h3><p><span lang="de">Ablage vom 3°-Gleitpfad und von der Mittellinie, dazu das METAR des nächsten Platzes.</span><span lang="en">Deviation from the 3° glide path and from the runway centreline, plus the METAR of the nearest airport.</span></p></div>
+  <div class="card"><h3><span lang="de">🎬 Von selbst erkannt</span><span lang="en">🎬 Detected automatically</span></h3><p><span lang="de">Start, Landung, Touch-and-go, Durchstarten, Steilkurven, Umkehrkurven und Airwork. Video nur rund um die Manöver — rund 25 MB je Landung statt einer Stunde Film.</span><span lang="en">Take-off, landing, touch-and-go, go-around, steep turns, turnarounds and airwork. Video is kept only around them — about 25 MB per landing instead of an hour of film.</span></p></div>
+  <div class="card"><h3><span lang="de">📊 Die Auswertung</span><span lang="en">📊 The debrief</span></h3><p><span lang="de">Eine Note für jede Landung aus Gleitwinkel, Mittellinie, Fahrt und Aufsetzstoß. Höhe über der Schwelle, Aufsetzpunkt, Sinkrate, Vorhaltewinkel, stabil bei 500 ft. Für Starts: Rollstrecke, Abhebefahrt, Steigrate.</span><span lang="en">A grade for every landing from glide angle, centreline, speed and touchdown impulse. Height over the threshold, touchdown point, sink rate, crab angle, stable at 500 ft. For take-offs: ground roll, liftoff speed, climb rate.</span></p></div>
+  <div class="card"><h3><span lang="de">🗺️ Wiedergabe</span><span lang="en">🗺️ Replay</span></h3><p><span lang="de">Video mit HUD und eingezeichneter Mittellinie, die Kurven zum Ablesen daneben. Der ganze Flug auf der Karte mit Flugplätzen und Lufträumen (nicht zur Navigation) und in 3D.</span><span lang="en">Video with the HUD and the centreline drawn in, with charts to read alongside. The whole flight on a map with airports and airspaces (not for navigation), and in 3D.</span></p></div>
+  <div class="card"><h3><span lang="de">🎞️ Der Film deines Flugs</span><span lang="en">🎞️ The movie of your flight</span></h3><p><span lang="de">Auf Knopfdruck ein Film, quer oder hochkant: der Flug in 3D, jedes Manöver mit Video, HUD, Note, Kennzahlen und Kurven, deine Fotos und Videos aus dem Flug nach Uhrzeit dazwischen, zum Schluss die Karte mit allen Noten — mit eingebauter oder eigener Musik.</span><span lang="en">One tap turns a flight into a film, landscape or portrait: the flight in 3D, every manoeuvre with video, HUD, grade, key figures and charts, your photos and videos from the flight cut in by time, the map with all grades at the end — with built-in music or your own.</span></p></div>
+  <div class="card"><h3><span lang="de">📈 Verlauf</span><span lang="en">📈 Profile</span></h3><p><span lang="de">Höhe und Fahrt über der geflogenen Strecke, die Manöver als Symbole. Ziehen zeigt dieselbe Stelle auf Karte und in 3D. Ein Manöver oder eine ganze Art blendest du mit langem Druck aus.</span><span lang="en">Altitude and speed over the distance flown, manoeuvres as symbols. Drag along it and the same spot lights up on the map and in 3D. Hide a manoeuvre or a whole type with a long press.</span></p></div>
+  <div class="card"><h3><span lang="de">📤 Teilen</span><span lang="en">📤 Share</span></h3><p><span lang="de">Garmin-Log für FlySto, GPX für CloudAhoy und cloudlog.aero, die FlightCoach-Datei mit allen Messwerten — auch zum Austausch mit der iPhone-App. Videos mit eingebranntem HUD. Import von GPX und FIT.</span><span lang="en">Garmin log for FlySto, GPX for CloudAhoy and cloudlog.aero, the FlightCoach file with every measurement — also to swap flights with the iPhone app. Videos with the HUD burned in. Import GPX and FIT.</span></p></div>
+  <div class="card"><h3><span lang="de">🕹️ Üben ohne Flugzeug</span><span lang="en">🕹️ Practise without an aircraft</span></h3><p><span lang="de">Ein eingebauter Simulator mit Autopilot fliegt Platzrunden am nächsten Flugplatz — gesteuert durch Neigen des Telefons. Dieselbe Erkennung und Auswertung wie im echten Flug. Dazu eine Testfahrt im Auto.</span><span lang="en">A built-in simulator with autopilot flies traffic patterns at the nearest airport, steered by tilting the phone — same detection and scoring as a real flight. Plus a test drive in a car.</span></p></div>
+  <div class="card"><h3><span lang="de">🔒 Privat</span><span lang="en">🔒 Private</span></h3><p><span lang="de">Kein Konto, keine Werbung, keine Analyse durch Dritte. Video, Messwerte und Flüge bleiben auf deinem Telefon, bis du selbst etwas teilst.</span><span lang="en">No account, no ads, no third-party analytics. Video, data and flights stay on your phone until you share something yourself.</span></p></div>
+</div>
+
+<h2><span lang="de">Installieren</span><span lang="en">Install</span></h2>
+<ol>
+  <li><span lang="de">Diese Seite auf dem Android-Telefon öffnen und den Download-Knopf tippen.</span><span lang="en">Open this page on your Android phone and tap the download button.</span></li>
+  <li><span lang="de">Die Datei öffnen. Fragt Android nach der Erlaubnis, <em>Apps aus dieser Quelle</em> zu installieren: für den Browser erlauben, zurück, <strong>Installieren</strong>.</span><span lang="en">Open the file. If Android asks for permission to install <em>apps from this source</em>, allow it for your browser, go back and tap <strong>Install</strong>.</span></li>
+  <li><span lang="de">Warnt Google Play Protect vor einer unbekannten App: <strong>Weitere Details → Trotzdem installieren</strong>. Die App kommt nicht aus dem Play Store, deshalb kennt Google sie nicht.</span><span lang="en">If Google Play Protect warns about an unknown app: <strong>More details → Install anyway</strong>. The app isn't from the Play Store, so Google doesn't know it.</span></li>
+</ol>
+<p><span lang="de">Eine neue Testversion installierst du genauso, über die alte hinweg. Die App meldet beim Start, wenn es eine neue gibt.</span><span lang="en">Install a new test version the same way, over the old one. The app tells you at launch when there is a new one.</span></p>
+
+<h2><span lang="de">So fängst du an</span><span lang="en">Getting started</span></h2>
+<ol>
+  <li><span lang="de">Auf dem Android-Telefon installieren (siehe oben). Beim ersten Start <strong>Standort</strong> („Genau“) und <strong>Kamera</strong> erlauben, für die Drehzahl auch das <strong>Mikrofon</strong>.</span><span lang="en">Install on your Android phone (see above). At first launch allow <strong>location</strong> (precise) and the <strong>camera</strong>, and the <strong>microphone</strong> for engine RPM.</span></li>
+  <li><span lang="de">Erst ohne Flugzeug schauen: auf der Startseite <strong>Sim</strong> und den Simulator starten, „AUTO“ fliegt Platzrunden von selbst.</span><span lang="en">Look around without an aircraft first: choose <strong>Sim</strong> on the start screen and start the simulator; “AUTO” flies traffic patterns by itself.</span></li>
+  <li><span lang="de">Flugzeug wählen, <strong>Kennzeichen</strong> und Geschwindigkeiten eintragen.</span><span lang="en">Pick your aircraft and enter the <strong>registration</strong> and speeds.</span></li>
+  <li><span lang="de">Telefon quer und fest in die Halterung, <strong>Rückkamera nach vorn</strong>. <strong>Flug</strong> starten — die Aufzeichnung beginnt beim Rollen, nach der Landung fragt die App, ob der Flug zu Ende ist.</span><span lang="en">Mount the phone landscape, <strong>rear camera facing forward</strong>. Start a <strong>flight</strong> — recording begins when you taxi, and after landing the app asks whether the flight is over.</span></li>
+  <li><span lang="de">Danach: Noten, Karte, Videos und der Film im <strong>Archiv</strong>.</span><span lang="en">Afterwards: grades, map, videos and the movie in the <strong>log</strong>.</span></li>
+</ol>
+
+<h2><span lang="de">Deine Daten</span><span lang="en">Your data</span></h2>
+<p><span lang="de">Kein Konto. Ins Netz geht die App für Kartenkacheln von OpenStreetMap (der Kartenserver sieht deine IP-Adresse und den Ausschnitt), das METAR des nächsten Platzes (aviationweather.gov) und beim Start einmal zu skyvane.app: eine zufällige Kennung und die Fassung, zum Zählen und für die Frage nach einer neuen Version (abschaltbar). Rückmeldungen gern per Mail mit Telefonmodell an <a href="mailto:info@skyvane.app?subject=FlightCoach%20Android">info@skyvane.app</a>.</span><span lang="en">No account. The app goes online for OpenStreetMap tiles (the tile server sees your IP address and the area), the nearest METAR (aviationweather.gov) and once per launch to skyvane.app: a random ID and the version, for counting and to check for a new version (can be switched off). Feedback welcome by email with your phone model to <a href="mailto:info@skyvane.app?subject=FlightCoach%20Android">info@skyvane.app</a>.</span></p>
+
+<p class="note"><span lang="de"><strong>Kein Fluginstrument.</strong> FlightCoach ist ein Werkzeug zur Nachbesprechung. Alle Werte stammen aus den Sensoren des Telefons und können falsch sein. Fliege nach deinen Instrumenten und bediene die App nicht im Flug.</span><span lang="en"><strong>Not a flight instrument.</strong> FlightCoach is a debriefing tool. All values come from the phone's sensors and can be wrong. Fly by your instruments and don't operate the app in flight.</span></p>
+
+<a class="cta dl" href="flightcoach.apk" download><span lang="de">Version <span class="ver">0.18 (18)</span> herunterladen</span><span lang="en">Download version <span class="ver">0.18 (18)</span></span> · <span class="mb">5,8</span> MB</a>
+<p class="sub" id="count" style="display:none"></p>
+
+<p class="meta"><a href="https://skyvane.app/flightcoach/">iPhone &amp; iPad</a> · <a href="mailto:info@skyvane.app?subject=FlightCoach%20Android">info@skyvane.app</a><br>
+<span lang="de">FlightCoach (Privatperson, Deutschland)</span><span lang="en">FlightCoach (private individual, Germany)</span> · © AK · <span lang="de">Flugplätze: OurAirports (gemeinfrei) · Wetter: aviationweather.gov · Karte: © OpenStreetMap-Mitwirkende · Lufträume: open flightmaps · Android ist eine Marke von Google LLC.</span><span lang="en">Airports: OurAirports (public domain) · Weather: aviationweather.gov · Map: © OpenStreetMap contributors · Airspaces: open flightmaps · Android is a trademark of Google LLC.</span><br><span lang="de">Prüfsumme (SHA-256) der APK</span><span lang="en">APK checksum (SHA-256)</span>: <code><span class="sha">d189f8d309157eba4164473881c560665eead9637d6077b486e12cefda466c46</span></code></p>
+</main>
+
+<script>
+// Sprache: Standard Deutsch; Flagge oder ?lang=en wählt Englisch, gemerkt im Browser.
+(function () {
+  var q = new URLSearchParams(location.search).get("lang");
+  var l = q || (function () { try { return localStorage.getItem("fc-lang"); } catch (e) { return null; } })() || "de";
+  function set(x) { document.documentElement.setAttribute("data-l", x); document.documentElement.lang = x;
+    try { localStorage.setItem("fc-lang", x); } catch (e) {} }
+  set(l === "en" ? "en" : "de");
+  document.querySelectorAll(".flags button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.l); }); });
+})();
+</script>
+<script>
+// Downloadzähler (stats.skyvane.app): Klick melden, Stand anzeigen. Ohne den Dienst bleibt alles wie vorher.
+{
+  const S = "https://stats.skyvane.app";
+  document.querySelectorAll("a.dl").forEach(a => a.addEventListener("click", () => {
+    try { navigator.sendBeacon(S + "/dl?app=flightcoach-android"); } catch (_) {}
+  }));
+  fetch(S + "/count?app=flightcoach-android").then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || typeof j.downloads !== "number") return;
+    const de = document.documentElement.getAttribute("data-l") !== "en";
+    const el = document.getElementById("count");
+    el.textContent = j.downloads.toLocaleString(de ? "de-DE" : "en-GB") + (de ? (j.downloads === 1 ? " Download" : " Downloads") : (j.downloads === 1 ? " download" : " downloads"));
+    el.style.display = "block";
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
