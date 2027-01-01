@@ -46,23 +46,32 @@
   .note { background: var(--panel); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; }
   .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
   code { font-size: .85em; word-break: break-all; }
+  .robot { height: 1.15em; width: auto; vertical-align: -.2em; margin-right: .3em; }
+  .hero .chip .robot { height: 1.15em; width: auto; border-radius: 0; box-shadow: none; }
+  .badge { display: inline-block; margin-top: 1.4em; line-height: 0; }
+  .badge img { height: 56px; width: auto; }
+  .abadge { display: inline-flex; align-items: center; gap: 12px; margin-top: 1.4em; padding: 7px 18px 7px 12px; border-radius: 11px;
+            background: #000; border: 1px solid #a6a6a6; color: #fff; text-decoration: none; line-height: 1.15; }
+  .abadge .robot { height: 38px; margin: 0; }
+  .abadge small { display: block; font-size: .72rem; opacity: .9; } .abadge b { font-size: 1.35rem; font-weight: 600; }
+  .chip { display: inline-flex; align-items: center; font-size: .9rem; padding: 2px 10px 2px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); margin-left: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
 <main>
 <div class="top">
-  <div class="plat"><b>iPhone &amp; iPad</b> <a href="https://skyvane.app/flightcoach-android/">Android</a></div>
+  <div class="plat"><b>iPhone &amp; iPad</b> <a href="https://skyvane.app/flightcoach-android/"><img class="robot" src="android-robot.svg" alt="">Android</a></div>
   <div class="flags"><button class="de" data-l="de" title="Deutsch" aria-label="Deutsch">🇩🇪</button><button class="en" data-l="en" title="English" aria-label="English">🇬🇧</button></div>
 </div>
 <div class="hero">
   <img src="icon.png" alt="FlightCoach">
   <div>
-    <h1>FlightCoach</h1>
+    <h1>FlightCoach <span class="chip">iPhone &amp; iPad</span></h1>
     <p class="lede"><span lang="de">Wie gut war die Landung wirklich?</span><span lang="en">How good was that landing, really?</span> — <span lang="de">für iPhone und iPad.</span><span lang="en">for iPhone and iPad.</span></p>
   </div>
 </div>
 <p><span lang="de">FlightCoach macht dein Telefon zum Trainingsrekorder im Cockpit einer Motormaschine. In der Halterung, Kamera nach vorn, zeigt es ein HUD im Stil moderner Glascockpits und erkennt Starts, Landungen und Manöver von selbst — filmt sie und sagt dir danach, wie gut du Gleitpfad und Mittellinie gehalten hast.</span><span lang="en">FlightCoach turns your phone into a training recorder for light aircraft. In a cockpit mount with the camera facing forward, it shows a glass-cockpit style HUD and detects take-offs, landings and manoeuvres by itself — then films them and tells you how well you held the glide path and centreline.</span> <span lang="de">Für Android gibt es eine <a href="https://skyvane.app/flightcoach-android/">Testversion</a>.</span><span lang="en">There is also a <a href="https://skyvane.app/flightcoach-android/">test version for Android</a>.</span></p>
-<a class="cta" href="https://apps.apple.com/app/id6829454417"><span lang="de">Laden im App Store</span><span lang="en">Download on the App Store</span></a>
+<a class="badge" href="https://apps.apple.com/app/id6829454417"><img lang="de" src="appstore-badge-de.svg" alt="Laden im App Store"><img lang="en" src="appstore-badge-en.svg" alt="Download on the App Store"></a>
 <p class="sub"><span lang="de">Kostenlos · iPhone und iPad · iOS 18 oder neuer</span><span lang="en">Free · iPhone and iPad · iOS 18 or later</span></p>
 
 <div class="new" id="neu"><strong><span lang="de">Neu in Version 1.25</span><span lang="en">New in 1.25</span></strong>
@@ -115,10 +124,10 @@
 
 <p class="note"><span lang="de"><strong>Kein Fluginstrument.</strong> FlightCoach ist ein Werkzeug zur Nachbesprechung. Alle Werte stammen aus den Sensoren des Telefons und können falsch sein. Fliege nach deinen Instrumenten und bediene die App nicht im Flug.</span><span lang="en"><strong>Not a flight instrument.</strong> FlightCoach is a debriefing tool. All values come from the phone's sensors and can be wrong. Fly by your instruments and don't operate the app in flight.</span></p>
 
-<a class="cta" href="https://apps.apple.com/app/id6829454417"><span lang="de">Laden im App Store</span><span lang="en">Download on the App Store</span></a>
+<a class="badge" href="https://apps.apple.com/app/id6829454417"><img lang="de" src="appstore-badge-de.svg" alt="Laden im App Store"><img lang="en" src="appstore-badge-en.svg" alt="Download on the App Store"></a>
 
 <p class="meta"><a href="https://skyvane.app/flightcoach-app/"><span lang="de">Hilfe &amp; Kontakt</span><span lang="en">Help &amp; contact</span></a> · <a href="https://skyvane.app/flightcoach-privacy/"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a> · <a href="https://skyvane.app/flightcoach-android/">Android</a> · <a href="mailto:info@skyvane.app?subject=FlightCoach">info@skyvane.app</a><br>
-<span lang="de">FlightCoach (Privatperson, Deutschland)</span><span lang="en">FlightCoach (private individual, Germany)</span> · © AK · <span lang="de">Flugplätze: OurAirports (gemeinfrei) · Wetter: aviationweather.gov · Gelände: Open-Meteo / Copernicus · Lufträume und Meldepunkte: open flightmaps · Karten: Apple Karten · iPhone, iPad und App Store sind Marken von Apple Inc.</span><span lang="en">Airports: OurAirports (public domain) · Weather: aviationweather.gov · Terrain: Open-Meteo / Copernicus · Airspaces and reporting points: open flightmaps · Maps: Apple Maps · iPhone, iPad and App Store are trademarks of Apple Inc.</span></p>
+<span lang="de">FlightCoach (Privatperson, Deutschland)</span><span lang="en">FlightCoach (private individual, Germany)</span> · © AK · <span lang="de">Flugplätze: OurAirports (gemeinfrei) · Wetter: aviationweather.gov · Gelände: Open-Meteo / Copernicus · Lufträume und Meldepunkte: open flightmaps · Karten: Apple Karten · iPhone, iPad und App Store sind Marken von Apple Inc.</span><span lang="en">Airports: OurAirports (public domain) · Weather: aviationweather.gov · Terrain: Open-Meteo / Copernicus · Airspaces and reporting points: open flightmaps · Maps: Apple Maps · iPhone, iPad and App Store are trademarks of Apple Inc.</span><br><span lang="de">Der Android-Roboter wird aus von Google erstelltem und geteiltem Material reproduziert oder verändert und gemäß den Bedingungen der Creative-Commons-Lizenz „Namensnennung 3.0“ verwendet.</span><span lang="en">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</span></p>
 </main>
 
 <script>

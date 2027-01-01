@@ -45,23 +45,32 @@
   .note { background: var(--panel); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; }
   .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
   code { font-size: .85em; word-break: break-all; }
+  .robot { height: 1.15em; width: auto; vertical-align: -.2em; margin-right: .3em; }
+  .hero .chip .robot { height: 1.15em; width: auto; border-radius: 0; box-shadow: none; }
+  .badge { display: inline-block; margin-top: 1.4em; line-height: 0; }
+  .badge img { height: 56px; width: auto; }
+  .abadge { display: inline-flex; align-items: center; gap: 12px; margin-top: 1.4em; padding: 7px 18px 7px 12px; border-radius: 11px;
+            background: #000; border: 1px solid #a6a6a6; color: #fff; text-decoration: none; line-height: 1.15; }
+  .abadge .robot { height: 38px; margin: 0; }
+  .abadge small { display: block; font-size: .72rem; opacity: .9; } .abadge b { font-size: 1.35rem; font-weight: 600; }
+  .chip { display: inline-flex; align-items: center; font-size: .9rem; padding: 2px 10px 2px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); margin-left: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
 <main>
 <div class="top">
-  <div class="plat"><a href="https://skyvane.app/flightcoach/">iPhone &amp; iPad</a> <b>Android</b></div>
+  <div class="plat"><a href="https://skyvane.app/flightcoach/">iPhone &amp; iPad</a> <b><img class="robot" src="android-robot.svg" alt="">Android</b></div>
   <div class="flags"><button class="de" data-l="de" title="Deutsch" aria-label="Deutsch">🇩🇪</button><button class="en" data-l="en" title="English" aria-label="English">🇬🇧</button></div>
 </div>
 <div class="hero">
   <img src="icon.png" alt="FlightCoach">
   <div>
-    <h1>FlightCoach</h1>
+    <h1>FlightCoach <span class="chip"><img class="robot" src="android-robot.svg" alt="">Android</span></h1>
     <p class="lede"><span lang="de">Wie gut war die Landung wirklich?</span><span lang="en">How good was that landing, really?</span> — <span lang="de">für Android, als Testversion.</span><span lang="en">for Android, as a test version.</span></p>
   </div>
 </div>
 <p><span lang="de">FlightCoach macht dein Telefon zum Trainingsrekorder im Cockpit einer Motormaschine. In der Halterung, Kamera nach vorn, zeigt es ein HUD im Stil moderner Glascockpits und erkennt Starts, Landungen und Manöver von selbst — filmt sie und sagt dir danach, wie gut du Gleitpfad und Mittellinie gehalten hast.</span><span lang="en">FlightCoach turns your phone into a training recorder for light aircraft. In a cockpit mount with the camera facing forward, it shows a glass-cockpit style HUD and detects take-offs, landings and manoeuvres by itself — then films them and tells you how well you held the glide path and centreline.</span> <span lang="de">Der Rechenkern ist derselbe wie in der <a href="https://skyvane.app/flightcoach/">iPhone-App</a> und liefert für dieselben Daten dieselben Ergebnisse.</span><span lang="en">The calculation core is the same as in the <a href="https://skyvane.app/flightcoach/">iPhone app</a> and gives the same results for the same data.</span></p>
-<a class="cta dl" id="dl" href="flightcoach.apk" download><span lang="de">Version <span class="ver">0.18 (18)</span> herunterladen</span><span lang="en">Download version <span class="ver">0.18 (18)</span></span> · <span class="mb">5,8</span> MB</a>
+<a class="abadge dl" id="dl" href="flightcoach.apk" download><img class="robot" src="android-robot.svg" alt=""><span><small><span lang="de">Testversion <span class="ver">0.18 (18)</span> laden</span><span lang="en">Get test version <span class="ver">0.18 (18)</span></span> · <span class="mb">5,8</span> MB</small><b><span lang="de">für Android</span><span lang="en">for Android</span></b></span></a>
 <p class="sub" id="count" style="display:none"></p>
 <p class="sub"><span lang="de">Kostenlos · Android 10 oder neuer · Gyroskop und GPS nötig, Barometer empfohlen · Stand <span class="date">01.01.2027</span></span><span lang="en">Free · Android 10 or later · needs gyroscope and GPS, barometer recommended · 01 Jan 2027</span></p>
 
@@ -123,11 +132,11 @@
 
 <p class="note"><span lang="de"><strong>Kein Fluginstrument.</strong> FlightCoach ist ein Werkzeug zur Nachbesprechung. Alle Werte stammen aus den Sensoren des Telefons und können falsch sein. Fliege nach deinen Instrumenten und bediene die App nicht im Flug.</span><span lang="en"><strong>Not a flight instrument.</strong> FlightCoach is a debriefing tool. All values come from the phone's sensors and can be wrong. Fly by your instruments and don't operate the app in flight.</span></p>
 
-<a class="cta dl" href="flightcoach.apk" download><span lang="de">Version <span class="ver">0.18 (18)</span> herunterladen</span><span lang="en">Download version <span class="ver">0.18 (18)</span></span> · <span class="mb">5,8</span> MB</a>
+<a class="abadge dl" href="flightcoach.apk" download><img class="robot" src="android-robot.svg" alt=""><span><small><span lang="de">Testversion <span class="ver">0.18 (18)</span> laden</span><span lang="en">Get test version <span class="ver">0.18 (18)</span></span> · <span class="mb">5,8</span> MB</small><b><span lang="de">für Android</span><span lang="en">for Android</span></b></span></a>
 <p class="sub" id="count" style="display:none"></p>
 
 <p class="meta"><a href="https://skyvane.app/flightcoach/">iPhone &amp; iPad</a> · <a href="mailto:info@skyvane.app?subject=FlightCoach%20Android">info@skyvane.app</a><br>
-<span lang="de">FlightCoach (Privatperson, Deutschland)</span><span lang="en">FlightCoach (private individual, Germany)</span> · © AK · <span lang="de">Flugplätze: OurAirports (gemeinfrei) · Wetter: aviationweather.gov · Karte: © OpenStreetMap-Mitwirkende · Lufträume: open flightmaps · Android ist eine Marke von Google LLC.</span><span lang="en">Airports: OurAirports (public domain) · Weather: aviationweather.gov · Map: © OpenStreetMap contributors · Airspaces: open flightmaps · Android is a trademark of Google LLC.</span><br><span lang="de">Prüfsumme (SHA-256) der APK</span><span lang="en">APK checksum (SHA-256)</span>: <code><span class="sha">d189f8d309157eba4164473881c560665eead9637d6077b486e12cefda466c46</span></code></p>
+<span lang="de">FlightCoach (Privatperson, Deutschland)</span><span lang="en">FlightCoach (private individual, Germany)</span> · © AK · <span lang="de">Flugplätze: OurAirports (gemeinfrei) · Wetter: aviationweather.gov · Karte: © OpenStreetMap-Mitwirkende · Lufträume: open flightmaps · Android ist eine Marke von Google LLC.</span><span lang="en">Airports: OurAirports (public domain) · Weather: aviationweather.gov · Map: © OpenStreetMap contributors · Airspaces: open flightmaps · Android is a trademark of Google LLC.</span><br><span lang="de">Prüfsumme (SHA-256) der APK</span><span lang="en">APK checksum (SHA-256)</span>: <code><span class="sha">d189f8d309157eba4164473881c560665eead9637d6077b486e12cefda466c46</span></code><br><span lang="de">Der Android-Roboter wird aus von Google erstelltem und geteiltem Material reproduziert oder verändert und gemäß den Bedingungen der Creative-Commons-Lizenz „Namensnennung 3.0“ verwendet.</span><span lang="en">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</span></p>
 </main>
 
 <script>
