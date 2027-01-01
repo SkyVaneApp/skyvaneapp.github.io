@@ -20,8 +20,11 @@
   main { max-width: 980px; margin: 0 auto; padding: 20px 20px 64px; }
   a { color: var(--accent); }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .95rem; margin-bottom: 28px; }
-  .plat a, .plat b { padding: 4px 10px; border-radius: 8px; text-decoration: none; }
-  .plat b { background: var(--panel); border: 1px solid var(--line); }
+  .plat { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .plat .mini img { height: 34px; width: auto; display: block; }
+  .right { display: flex; align-items: center; gap: 14px; }
+  .other { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 3px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+  .other .mini img { height: 28px; width: auto; display: block; }
   .flags button { font-size: 1.5rem; line-height: 1; background: none; border: 2px solid transparent; border-radius: 8px; padding: 2px 4px; cursor: pointer; opacity: .55; }
   html:not([data-l="en"]) .flags .de, html[data-l="en"] .flags .en { border-color: var(--accent); opacity: 1; }
   .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
@@ -47,7 +50,8 @@
   .meta { color: var(--dim); font-size: .9rem; margin-top: 3em; }
   code { font-size: .85em; word-break: break-all; }
   .robot { height: 1.15em; width: auto; vertical-align: -.2em; margin-right: .3em; }
-  .hero .chip .robot { height: 1.15em; width: auto; border-radius: 0; box-shadow: none; }
+  .plat .robot.big { height: 34px; margin: 0; }
+  @media (max-width: 640px) { .top { flex-wrap: wrap; } .other span { font-size: .85rem; } }
   .badge { display: inline-block; margin-top: 1.4em; line-height: 0; }
   .badge img { height: 56px; width: auto; }
   .abadge { display: inline-flex; align-items: center; gap: 12px; margin-top: 1.4em; padding: 7px 18px 7px 12px; border-radius: 11px;
@@ -60,13 +64,13 @@
 <body>
 <main>
 <div class="top">
-  <div class="plat"><b>iPhone &amp; iPad</b> <a href="https://skyvane.app/flightcoach-android/"><img class="robot" src="android-robot.svg" alt="">Android</a></div>
-  <div class="flags"><button class="de" data-l="de" title="Deutsch" aria-label="Deutsch">🇩🇪</button><button class="en" data-l="en" title="English" aria-label="English">🇬🇧</button></div>
+  <div class="plat"><a class="mini" href="https://apps.apple.com/app/id6829454417"><img lang="de" src="appstore-badge-de.svg" alt="Laden im App Store"><img lang="en" src="appstore-badge-en.svg" alt="Download on the App Store"></a><span>iPhone &amp; iPad</span></div>
+  <div class="right"><a class="other" href="https://skyvane.app/flightcoach-android/"><img class="robot" src="android-robot.svg" alt=""><span lang="de">Auch für Android</span><span lang="en">Also for Android</span></a><div class="flags"><button class="de" data-l="de" title="Deutsch" aria-label="Deutsch">🇩🇪</button><button class="en" data-l="en" title="English" aria-label="English">🇬🇧</button></div></div>
 </div>
 <div class="hero">
   <img src="icon.png" alt="FlightCoach">
   <div>
-    <h1>FlightCoach <span class="chip">iPhone &amp; iPad</span></h1>
+    <h1>FlightCoach</h1>
     <p class="lede"><span lang="de">Wie gut war die Landung wirklich?</span><span lang="en">How good was that landing, really?</span> — <span lang="de">für iPhone und iPad.</span><span lang="en">for iPhone and iPad.</span></p>
   </div>
 </div>
