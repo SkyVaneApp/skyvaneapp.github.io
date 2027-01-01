@@ -5,7 +5,10 @@ App Store/TestFlight). Auf einer verborgenen Seite das Cockpit aller Apps mit Ap
 `SkyVaneApp/cockpit` (`tools/collect.py`) in die Tabellen `meta` und `asc_daily` schreibt. Gespeichert: Zeit, Art,
 App, Kennung, Fassung, Kanal — keine IP, kein Standort, keine Inhalte.
 
-Hochladen: `PUT …/workers/scripts/skyvane-stats` mit Metadaten `keep_bindings: ["secret_text"]` (behält `STATS_KEY`).
+Hochladen: `PUT …/workers/scripts/skyvane-stats` mit Metadaten `keep_bindings: ["secret_text"]` (behält `STATS_KEY` und `COCKPIT_AUTH`).
+
+Zugangsschutz: Geheimnis `COCKPIT_AUTH` = `benutzer:passwort` (Basic Auth vor `/s/…`; Werte nur im privaten Repo `SkyVaneApp/cockpit`).
+Setzen: `PUT …/workers/scripts/skyvane-stats/secrets` mit `{"name":"COCKPIT_AUTH","text":"…","type":"secret_text"}`.
 
 ## Stand
 
