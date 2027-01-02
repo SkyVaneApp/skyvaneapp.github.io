@@ -142,8 +142,10 @@ table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}td,th{p
 .warn{color:#ff8a80}.star{color:#ffd166}
 `;
 
+// Fußzeile wie auf allen Seiten von skyvane.app (Impressum seit 02.01.2027).
+const FOOT = `<p style="margin-top:3em;font-size:.85rem;opacity:.7"><a href="https://skyvane.app/">SkyVane</a> · ripeat UG (haftungsbeschränkt), Kleinmachnow · <a href="mailto:info@skyvane.app">info@skyvane.app</a> · <a href="https://skyvane.app/impressum/">Impressum / Legal notice</a></p>`;
 const page = (title, body) => `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>${esc(title)}</title><style>${CSS}</style></head><body>${body}</body></html>`;
+<meta name="robots" content="noindex"><title>${esc(title)}</title><style>${CSS}</style></head><body>${body}${FOOT}</body></html>`;
 
 function icon(a) {
   const src = a.store?.icon || a.testflight?.icon;
