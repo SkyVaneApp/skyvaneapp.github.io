@@ -15,6 +15,11 @@ def rewrite(p: pathlib.Path):
     s = p.read_text(encoding="utf-8")
     t = s.replace("deepframe.support@gmail.com", "info@skyvane.app")
     t = re.sub(r"https?://deepskyplan\.github\.io/", "https://skyvane.app/", t)
+    # Kein ©-Vermerk mehr (Nutzer, 02.01.2027: in DE/EU ohne Rechtswirkung).
+    t = re.sub(r'\n?<p class="(dim|meta)">© (20\d\d )?AK</p>', "", t)
+    t = re.sub(r'<p class="(dim|meta)">© (20\d\d )?AK ·\s*', r'<p class="\1">', t)
+    t = re.sub(r' · © (20\d\d )?AK(?= ·|</|\s*\n)', "", t)
+    t = re.sub(r'© (20\d\d )?AK · ', "", t)
     for a, b in OWNER:
         t = re.sub(re.escape(a).replace(r"\ ", r"\s+"), b, t)
     # Verantwortlicher (DSGVO) und Anschriftblöcke: die UG mit voller Anschrift statt App-Name.
