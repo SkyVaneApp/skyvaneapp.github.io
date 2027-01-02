@@ -1,5 +1,16 @@
 # SkyVane-Website — Übergabe
 
+## Stand 02.01.2027 12:00, Impressum live
+
+**Erledigt:** Impressum https://skyvane.app/impressum/ mit den Angaben der ripeat UG (haftungsbeschränkt) (Sitz, GF, HRB 30821 P, AG Potsdam)
+— Angaben vom Nutzer, statt c/o-Lösung. Alle 34 Seiten unter docs/ mit Fußzeile „ripeat UG …
+· Impressum“ (`tools/umschreiben.py`), „Privatperson“ überall durch die UG ersetzt, DSGVO-Verantwortliche = UG mit Anschrift.
+FlightCoach-Seiten über `FlightCoach/tools/marketing_pages.py`. Alte Seiten-Repos unter github.com/DeepSkyPlan (15) archiviert,
+Pages laufen weiter (geprüft 200). Die c/o-Anschrift (Postflex) ist damit hinfällig.
+
+**Offen:** Quellen in den App-Repos (`appstore/pages/`) sagen noch „Privatperson“ — `umschreiben.py` ersetzt es bei jedem
+`seiten.sh`, die Quellen bei Gelegenheit nachziehen. In den Apps selbst (Über/Einstellungen) steht ggf. noch „Privatperson“.
+
 ## Stand 02.01.2027, nach Kontaktformular live (Commit 46512ef)
 
 **Zuletzt erledigt**
