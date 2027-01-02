@@ -22,10 +22,12 @@
   .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .95rem; margin-bottom: 28px; }
   .plat { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   .plat .mini img { height: 34px; width: auto; display: block; }
-  .right { display: flex; align-items: center; gap: 14px; }
+  .right { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; justify-content: flex-end; }
   .other { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 3px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
   .other .mini img { height: 28px; width: auto; display: block; }
-  .flags button { font-size: 1.5rem; line-height: 1; background: none; border: 2px solid transparent; border-radius: 8px; padding: 2px 4px; cursor: pointer; opacity: .55; }
+  .flags { display: flex; gap: 2px; flex-shrink: 0; }
+  .flags button { line-height: 0; background: none; border: 2px solid transparent; border-radius: 8px; padding: 5px 6px; cursor: pointer; opacity: .55; }
+  .flags svg { display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
   html:not([data-l="en"]) .flags .de, html[data-l="en"] .flags .en { border-color: var(--accent); opacity: 1; }
   .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
   .hero img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
@@ -65,7 +67,7 @@
 <main>
 <div class="top">
   <div class="plat"><a class="mini" href="https://apps.apple.com/app/id6829454417"><img lang="de" src="appstore-badge-de.svg" alt="Laden im App Store"><img lang="en" src="appstore-badge-en.svg" alt="Download on the App Store"></a><span>iPhone &amp; iPad</span></div>
-  <div class="right"><a class="other" href="https://skyvane.app/flightcoach-android/"><img class="robot" src="android-robot.svg" alt=""><span lang="de">Auch für Android</span><span lang="en">Also for Android</span></a><div class="flags"><button class="de" data-l="de" title="Deutsch" aria-label="Deutsch">🇩🇪</button><button class="en" data-l="en" title="English" aria-label="English">🇬🇧</button></div></div>
+  <div class="right"><a class="other" href="https://skyvane.app/flightcoach-android/"><img class="robot" src="android-robot.svg" alt=""><span lang="de">Auch für Android</span><span lang="en">Also for Android</span></a><div class="flags"><button class="de" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" width="30" height="18" aria-hidden="true"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button><button class="en" data-l="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" width="30" height="15" aria-hidden="true"><clipPath id="gbc"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button></div></div>
 </div>
 <div class="hero">
   <img src="icon.png" alt="FlightCoach">
